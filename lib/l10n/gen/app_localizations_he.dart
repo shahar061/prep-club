@@ -16,7 +16,8 @@ class AppLocalizationsHe extends AppLocalizations {
   String get tagline => 'הופכים רילס לתפריט של השבוע הבא.';
 
   @override
-  String get loginBody => 'שומרים מתכונים שמוצאים, בוחרים יחד את מנות השבוע ונכנסים לסופר עם רשימה אחת.';
+  String get loginBody =>
+      'שומרים מתכונים שמוצאים, בוחרים יחד את מנות השבוע ונכנסים לסופר עם רשימה אחת.';
 
   @override
   String get continueApple => 'המשך עם Apple';
@@ -28,7 +29,8 @@ class AppLocalizationsHe extends AppLocalizations {
   String get emailLink => 'שלחו לי קישור כניסה במייל';
 
   @override
-  String get inviteHint => 'קיבלתם קוד הזמנה מבן/בת הזוג? תצטרפו למטבח שלהם מיד אחרי הכניסה.';
+  String get inviteHint =>
+      'קיבלתם קוד הזמנה מבן/בת הזוג? תצטרפו למטבח שלהם מיד אחרי הכניסה.';
 
   @override
   String get navPool => 'מאגר';
@@ -127,7 +129,12 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String portions(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count מנות', one: 'מנה אחת');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count מנות',
+      one: 'מנה אחת',
+    );
     return '$_temp0';
   }
 
@@ -155,7 +162,8 @@ class AppLocalizationsHe extends AppLocalizations {
   String get importTitle => 'הוספת מתכון';
 
   @override
-  String get importIntro => 'הדביקו קישור לרילס באינסטגרם או לטיקטוק. נוריד את הסרטון ונהפוך אותו לכרטיס מתכון.';
+  String get importIntro =>
+      'הדביקו קישור לרילס באינסטגרם או לטיקטוק. נוריד את הסרטון ונהפוך אותו לכרטיס מתכון.';
 
   @override
   String get importLinkLabel => 'קישור';
@@ -211,7 +219,8 @@ class AppLocalizationsHe extends AppLocalizations {
   String get importNotSupported => 'הקישור הזה לא מאינסטגרם או מטיקטוק.';
 
   @override
-  String get importTip => 'בקרוב: לוחצים \"שיתוף\" על רילס ובוחרים ב-Prep Club.';
+  String get importTip =>
+      'בקרוב: לוחצים \"שיתוף\" על רילס ובוחרים ב-Prep Club.';
 
   @override
   String get importSaved => 'נשמר במאגר!';
@@ -443,7 +452,8 @@ class AppLocalizationsHe extends AppLocalizations {
   }
 
   @override
-  String get skipExplainer => 'שבוע מקווקו = דילוג שניצל. יש דילוג חינם אחד בחודש, כך שחופשה לא שוברת את הרצף.';
+  String get skipExplainer =>
+      'שבוע מקווקו = דילוג שניצל. יש דילוג חינם אחד בחודש, כך שחופשה לא שוברת את הרצף.';
 
   @override
   String get badgesTitle => 'תגים';

@@ -16,6 +16,7 @@ jobs:
           flutter-version: 3.50.3
           cache: true
       - run: flutter pub get
-      - run: dart format --output=none --set-exit-if-changed -l 130 lib test
+      # Generated l10n code is left as gen-l10n writes it.
+      - run: dart format --output=none --set-exit-if-changed -l 130 $(git ls-files 'lib/*.dart' 'test/*.dart' | grep -v '^lib/l10n/gen/')
       - run: flutter analyze
       - run: flutter test test/unit test/widget

@@ -29,7 +29,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get emailLink => 'Email me a sign-in link';
 
   @override
-  String get inviteHint => 'Got an invite code from your partner? You\'ll join their kitchen right after signing in.';
+  String get inviteHint =>
+      'Got an invite code from your partner? You\'ll join their kitchen right after signing in.';
 
   @override
   String get navPool => 'Pool';
@@ -128,7 +129,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String portions(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count portions', one: '1 portion');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count portions',
+      one: '1 portion',
+    );
     return '$_temp0';
   }
 
@@ -156,7 +162,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get importTitle => 'Add a recipe';
 
   @override
-  String get importIntro => 'Paste a link to an Instagram reel or a TikTok. We grab the video and turn it into a recipe card.';
+  String get importIntro =>
+      'Paste a link to an Instagram reel or a TikTok. We grab the video and turn it into a recipe card.';
 
   @override
   String get importLinkLabel => 'Link';
@@ -206,7 +213,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get importCloseHint => 'You can close the app. We\'ll ping you when it\'s ready.';
+  String get importCloseHint =>
+      'You can close the app. We\'ll ping you when it\'s ready.';
 
   @override
   String get importNotSupported => 'That link isn\'t from Instagram or TikTok.';
@@ -313,7 +321,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deckEmptyTitle => 'You\'ve seen them all';
 
   @override
-  String get deckEmptyBody => 'Add more recipes, or go back through the ones you skipped.';
+  String get deckEmptyBody =>
+      'Add more recipes, or go back through the ones you skipped.';
 
   @override
   String get startOver => 'Start over';
@@ -385,7 +394,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aisleOther => 'Other';
 
   @override
-  String get listEmpty => 'Your list is empty. Add dishes to next week\'s menu first.';
+  String get listEmpty =>
+      'Your list is empty. Add dishes to next week\'s menu first.';
 
   @override
   String inDishes(int count) {
