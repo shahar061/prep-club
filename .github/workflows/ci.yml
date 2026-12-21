@@ -1,0 +1,22 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.50.3
+          cache: true
+      - run: flutter pub get
+      # Generated l10n code is left as gen-l10n writes it.
+      - run: dart format --output=none --set-exit-if-changed -l 130 $(git ls-files 'lib/*.dart' 'test/*.dart' | grep -v '^lib/l10n/gen/')
+      - run: flutter analyze
+      - run: flutter test test/unit test/widget
