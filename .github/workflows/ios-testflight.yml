@@ -1,8 +1,7 @@
 # Builds the app for iOS and uploads it to TestFlight, so testers get each new
 # version on their iPhone without a Mac in the loop. Same setup as the
 # Budapest trip app.
-#   main        -> upload to TestFlight (internal testers get it automatically)
-#   manual run  -> upload from the chosen branch
+#   manual run  -> upload from the chosen branch (main runs are on hold)
 #
 # Secrets (Settings > Secrets and variables > Actions):
 #   ASC_KEY_ID, ASC_ISSUER_ID     App Store Connect API key (same values as budapest-trip)
@@ -13,10 +12,12 @@
 # The certificate and profile expire after a year; make new ones then.
 name: iOS TestFlight
 
+# On hold: runs only when started by hand from the Actions tab. To turn it on
+# for every push to main, add back:
+#   push:
+#     branches: [main]
+#     paths-ignore: ["**.md", "docs/**"]
 on:
-  push:
-    branches: [main]
-    paths-ignore: ["**.md", "docs/**"]
   workflow_dispatch:
 
 concurrency:

@@ -39,14 +39,14 @@ flutter test test/unit test/widget
 Same setup as the Budapest trip app: no Mac needed.
 
 - **Android**: every push to `main` and every PR builds an APK and attaches it to a GitHub pre-release (`android-latest`, or `android-pr-<number>`). Open the release on your phone, tap the `.apk`, install. Builds are signed with the shared, non-secret debug key in `android/app/shared-debug.keystore`, so new versions install over old ones.
-- **iOS**: every push to `main` archives the app on a macOS runner and uploads it to TestFlight (`.github/workflows/ios-testflight.yml`). Internal testers get it in the TestFlight app 10 to 30 minutes later.
+- **iOS** (on hold): the "iOS TestFlight" workflow archives the app on a macOS runner and uploads it to TestFlight. For now it only runs when started by hand from the Actions tab; after the setup below, add the `push` trigger back to run it on every push to `main`.
 
 One-time iOS setup (Apple Developer team `25SDULH784`, same as budapest-trip):
 1. Register the bundle ID `com.shahar061.prepclub` (Certificates, IDs & Profiles > Identifiers).
 2. Create the app in App Store Connect with that bundle ID, and add yourselves as internal testers.
 3. Create an **App Store** provisioning profile for `com.shahar061.prepclub` with your existing Apple Distribution certificate, download it, and `base64 -i profile.mobileprovision | pbcopy`.
 4. In this repo's Settings > Secrets and variables > Actions, add `IOS_PROFILE_BASE64` (from step 3) and copy over the same values budapest-trip uses for `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8`, `IOS_DIST_P12_BASE64` and `IOS_DIST_P12_PASSWORD`.
-5. Run the "iOS TestFlight" workflow from the Actions tab (or push to `main`).
+5. Run the "iOS TestFlight" workflow from the Actions tab.
 
 Play Store and App Store release builds (a real Android upload key, store listings) come in Phase 7.
 
