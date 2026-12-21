@@ -1,4 +1,4 @@
-package com.prepclub.prep_club
+package com.shahar061.prepclub
 
 import io.flutter.embedding.android.FlutterActivity
 

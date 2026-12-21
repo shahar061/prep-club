@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.prepclub.prep_club"
+    namespace = "com.shahar061.prepclub"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -15,8 +15,7 @@ android {
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.prepclub.prep_club"
+        applicationId = "com.shahar061.prepclub"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
@@ -29,10 +28,22 @@ android {
         versionName = flutter.versionName
     }
 
+    signingConfigs {
+        // One shared, non-secret debug key (password "android", like every
+        // Android debug key), the same one the Budapest trip app uses, so a
+        // laptop and the cloud build sign identically and test APKs install
+        // over each other. A real upload key replaces this for the Play Store.
+        getByName("debug") {
+            storeFile = file("shared-debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
+            // Test builds (local and GitHub Actions) use the shared debug key.
             signingConfig = signingConfigs.getByName("debug")
         }
     }
