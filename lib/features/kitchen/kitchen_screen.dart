@@ -10,6 +10,7 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/chunky.dart';
 import '../../data/recipes_repository.dart';
+import '../household/household_controller.dart';
 import 'kitchen_controller.dart';
 
 class KitchenScreen extends ConsumerWidget {
@@ -21,6 +22,8 @@ class KitchenScreen extends ConsumerWidget {
     final locale = Localizations.localeOf(context);
     final text = Theme.of(context).textTheme;
     final k = ref.watch(kitchenProvider);
+    final household = ref.watch(householdProvider).value;
+    final initials = ref.watch(memberInitialsProvider);
     final recipes = ref.watch(recipesProvider);
     final level = k.level;
     final next = level.next;
@@ -44,6 +47,10 @@ class KitchenScreen extends ConsumerWidget {
               ),
             ],
           ),
+          if (household != null && household.waitingForPartner) ...[
+            const SizedBox(height: 16),
+            _InviteCard(household: household),
+          ],
           const SizedBox(height: 16),
           // Level + XP
           ChunkyCard(
@@ -63,7 +70,7 @@ class KitchenScreen extends ConsumerWidget {
                         ],
                       ),
                     ),
-                    AvatarPair(initials: k.memberInitials, size: 40),
+                    AvatarPair(initials: initials, size: 40),
                   ],
                 ),
                 const SizedBox(height: 14),
@@ -143,46 +150,10 @@ class KitchenScreen extends ConsumerWidget {
               ],
             ),
           ),
-          const SizedBox(height: 16),
-          ChunkyCard(
-            color: AppColors.lime,
-            child: Row(
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(l.inviteTitle, style: text.bodyMedium?.copyWith(fontWeight: FontWeight.w600)),
-                      const SizedBox(height: 2),
-                      GestureDetector(
-                        onLongPress: () {
-                          Clipboard.setData(ClipboardData(text: k.inviteCode));
-                          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.codeCopied)));
-                        },
-                        child: Text(k.inviteCode, style: AppTheme.display(const Locale('en'), size: 26)),
-                      ),
-                    ],
-                  ),
-                ),
-                ChunkyCard(
-                  color: AppColors.white,
-                  radius: AppShape.pill,
-                  shadow: 3,
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-                  onTap: () => SharePlus.instance.share(ShareParams(text: '${l.appName}: ${k.inviteCode}')),
-                  semanticLabel: l.share,
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      const Icon(Icons.ios_share_rounded, size: 18, color: AppColors.ink),
-                      const SizedBox(width: 6),
-                      Text(l.share, style: text.labelLarge),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
+          if (household != null && !household.waitingForPartner) ...[
+            const SizedBox(height: 16),
+            _InviteCard(household: household),
+          ],
         ],
       ),
     );
@@ -323,6 +294,68 @@ class _Stat extends StatelessWidget {
             maxLines: 2,
             style: Theme.of(context).textTheme.bodySmall?.copyWith(color: AppColors.ink),
           ),
+        ],
+      ),
+    );
+  }
+}
+
+/// The kitchen's invite code, to copy or share with a partner.
+class _InviteCard extends StatelessWidget {
+  const _InviteCard({required this.household});
+
+  final Household household;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final text = Theme.of(context).textTheme;
+    final code = household.inviteCode;
+    return ChunkyCard(
+      color: AppColors.lime,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(l.inviteTitle, style: text.bodyMedium?.copyWith(fontWeight: FontWeight.w600)),
+                    const SizedBox(height: 2),
+                    GestureDetector(
+                      onLongPress: () {
+                        Clipboard.setData(ClipboardData(text: code));
+                        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.codeCopied)));
+                      },
+                      child: Text(code, textDirection: TextDirection.ltr, style: AppTheme.display(const Locale('en'), size: 26)),
+                    ),
+                  ],
+                ),
+              ),
+              ChunkyCard(
+                color: AppColors.white,
+                radius: AppShape.pill,
+                shadow: 3,
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                onTap: () => SharePlus.instance.share(ShareParams(text: l.inviteShareText(code))),
+                semanticLabel: l.share,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(Icons.ios_share_rounded, size: 18, color: AppColors.ink),
+                    const SizedBox(width: 6),
+                    Text(l.share, style: text.labelLarge),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          if (household.waitingForPartner) ...[
+            const SizedBox(height: 8),
+            Text(l.inviteWaiting, style: text.bodySmall?.copyWith(color: AppColors.ink)),
+          ],
         ],
       ),
     );

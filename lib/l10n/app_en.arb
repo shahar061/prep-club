@@ -5,8 +5,8 @@
   "loginBody": "Save the recipes you find, pick the week's dishes together, and walk into the supermarket with one list.",
   "continueApple": "Continue with Apple",
   "continueGoogle": "Continue with Google",
-  "emailLink": "Email me a sign-in link",
-  "inviteHint": "Got an invite code from your partner? You'll join their kitchen right after signing in.",
+  "emailLink": "Sign in with an email code",
+  "inviteHint": "Got an invite code from your partner? You'll enter it right after signing in.",
   "navPool": "Pool",
   "navPlan": "Plan",
   "navList": "List",
@@ -401,5 +401,96 @@
   "signOut": "Sign out",
   "deleteAccount": "Delete account and data",
   "comingSoon": "Coming soon",
-  "you": "You"
+  "you": "You",
+  "emailTitle": "Sign in with email",
+  "emailHint": "We'll email you a one-time code. No password to remember.",
+  "emailField": "Email",
+  "sendCode": "Send code",
+  "codeSentTo": "We sent a code to {email}",
+  "@codeSentTo": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "codeField": "Code from the email",
+  "verifyCode": "Sign in",
+  "useOtherEmail": "Use another email",
+  "resendCode": "Send a new code",
+  "demoCodeHint": "Demo mode: the code is {code}",
+  "@demoCodeHint": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "errInvalidEmail": "That email doesn't look right.",
+  "errWrongCode": "That code didn't work. Check it or ask for a new one.",
+  "errTooMany": "Too many tries. Wait a few minutes and try again.",
+  "errNetwork": "Can't reach the server. Check your connection.",
+  "errUnknown": "Something went wrong. Try again.",
+  "loadingKitchen": "Opening your kitchen…",
+  "retry": "Try again",
+  "setupTitle": "Set up your kitchen",
+  "setupBody": "One kitchen per couple: you share the recipe pool, the menu and the shopping list.",
+  "yourName": "Your name",
+  "yourNameHint": "So your partner knows who picked what",
+  "createKitchen": "Start a new kitchen",
+  "createKitchenHint": "You'll get a code to send your partner.",
+  "kitchenName": "Kitchen name",
+  "defaultKitchenName": "Our kitchen",
+  "createCta": "Create kitchen",
+  "joinKitchen": "Join my partner's kitchen",
+  "joinKitchenHint": "Ask them for the code on their Kitchen tab.",
+  "inviteCodeField": "Invite code",
+  "joinCta": "Join kitchen",
+  "errInvalidCode": "No kitchen has that code. Check it and try again.",
+  "errKitchenFull": "That kitchen is full.",
+  "errTooManyCodes": "Too many wrong codes. Try again in an hour.",
+  "errNameRequired": "Add your name first.",
+  "inviteWaiting": "Send this to your partner so you share one pool.",
+  "inviteShareText": "Join our kitchen on Prep Club with the code {code}",
+  "@inviteShareText": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "membersTitle": "Kitchen members",
+  "youSuffix": "{name} (you)",
+  "@youSuffix": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "newCode": "New code",
+  "newCodeHint": "Makes a fresh code. The old one stops working.",
+  "joinOtherKitchen": "Join a different kitchen",
+  "leaveKitchen": "Leave this kitchen",
+  "leaveKitchenConfirm": "Leave {kitchen}? If you're the last one in it, it's deleted.",
+  "@leaveKitchenConfirm": {
+    "placeholders": {
+      "kitchen": {
+        "type": "String"
+      }
+    }
+  },
+  "switchKitchenConfirm": "Joining another kitchen takes you out of {kitchen}. If you're the last one in it, it's deleted.",
+  "@switchKitchenConfirm": {
+    "placeholders": {
+      "kitchen": {
+        "type": "String"
+      }
+    }
+  },
+  "leave": "Leave",
+  "cancel": "Cancel",
+  "save": "Save",
+  "deleteAccountConfirm": "This deletes your account and signs you out. Your partner keeps the kitchen.",
+  "delete": "Delete"
 }

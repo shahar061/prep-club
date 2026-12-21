@@ -40,8 +40,6 @@ class KitchenState {
     required this.skipUsedWeeks,
     required this.badges,
     required this.dishesCooked,
-    required this.inviteCode,
-    required this.memberInitials,
   });
 
   final int xp;
@@ -51,8 +49,6 @@ class KitchenState {
   final Set<int> skipUsedWeeks;
   final Set<KitchenBadge> badges;
   final int dishesCooked;
-  final String inviteCode;
-  final List<String> memberInitials;
 
   KitchenLevel get level => KitchenLevel.forXp(xp);
 
@@ -62,13 +58,12 @@ class KitchenState {
     skipUsedWeeks: skipUsedWeeks,
     badges: badges ?? this.badges,
     dishesCooked: dishesCooked,
-    inviteCode: inviteCode,
-    memberInitials: memberInitials,
   );
 }
 
-/// Shared household progress. Sample values in Phase 1; Phase 6 moves this
-/// to Supabase so both phones see the same XP.
+/// Shared household progress. Sample values until Phase 6 moves this to
+/// Supabase so both phones see the same XP. Members and the invite code live
+/// in householdProvider.
 class KitchenController extends Notifier<KitchenState> {
   @override
   KitchenState build() => const KitchenState(
@@ -77,8 +72,6 @@ class KitchenController extends Notifier<KitchenState> {
     skipUsedWeeks: {3},
     badges: {KitchenBadge.firstReel, KitchenBadge.freezerHero, KitchenBadge.tenNewDishes},
     dishesCooked: 38,
-    inviteCode: 'PREP-4821',
-    memberInitials: ['S', 'P'],
   );
 
   /// Adds XP and returns true when it pushed the kitchen to a new level.

@@ -20,3 +20,22 @@ jobs:
       - run: dart format --output=none --set-exit-if-changed -l 130 $(git ls-files 'lib/*.dart' 'test/*.dart' | grep -v '^lib/l10n/gen/')
       - run: flutter analyze
       - run: flutter test test/unit test/widget
+
+  # Applies supabase/migrations to a plain Postgres and checks the row-level
+  # security and kitchen functions (scripts/test_db.sh).
+  database:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: postgres
+    steps:
+      - uses: actions/checkout@v4
+      - run: scripts/test_db.sh

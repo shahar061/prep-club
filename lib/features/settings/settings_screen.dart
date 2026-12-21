@@ -7,7 +7,8 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/chunky.dart';
 import '../auth/auth_controller.dart';
-import '../kitchen/kitchen_controller.dart';
+import '../household/household_controller.dart';
+import '../household/members_sheet.dart';
 import 'settings_controller.dart';
 
 class SettingsScreen extends ConsumerWidget {
@@ -20,11 +21,11 @@ class SettingsScreen extends ConsumerWidget {
     final text = Theme.of(context).textTheme;
     final s = ref.watch(settingsProvider);
     final ctrl = ref.read(settingsProvider.notifier);
-    final kitchen = ref.watch(kitchenProvider);
+    final household = ref.watch(householdProvider).value;
+    final me = household?.me;
+    final email = ref.watch(authProvider.select((a) => a.user?.email));
 
     String weekday(int d) => DateFormat.EEEE(locale.toLanguageTag()).format(DateTime(2024, 1, d)); // 1 Jan 2024 = Monday
-
-    void soon() => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.comingSoon)));
 
     final toggles = [
       (NotificationKind.planNudge, l.notifPlan, l.notifPlanHint),
@@ -42,18 +43,18 @@ class SettingsScreen extends ConsumerWidget {
           ChunkyCard(
             color: AppColors.sun,
             padding: const EdgeInsets.all(14),
-            onTap: soon,
-            semanticLabel: l.profile,
+            onTap: () => _editName(context, ref, me?.name ?? ''),
+            semanticLabel: '${l.yourName}: ${me?.name ?? ''}',
             child: Row(
               children: [
-                InitialAvatar(kitchen.memberInitials.first, color: AppColors.white, size: 48),
+                InitialAvatar(me?.initial ?? '?', color: AppColors.white, size: 48),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(l.profile, style: text.titleMedium),
-                      Text(l.profileHint, style: text.bodySmall?.copyWith(color: AppColors.ink)),
+                      Text(me?.name ?? l.profile, style: text.titleMedium),
+                      Text(email ?? l.profileHint, style: text.bodySmall?.copyWith(color: AppColors.ink)),
                     ],
                   ),
                 ),
@@ -89,7 +90,11 @@ class SettingsScreen extends ConsumerWidget {
           _Section(
             title: l.ourKitchen,
             children: [
-              _Row(label: l.members, value: l.membersValue(kitchen.memberInitials.length), onTap: soon),
+              _Row(
+                label: household?.name ?? l.members,
+                value: l.membersValue(household?.members.length ?? 1),
+                onTap: () => MembersSheet.show(context),
+              ),
               _Row(label: l.cookDay, value: weekday(s.cookDay)),
               _Row(label: l.shoppingDay, value: weekday(s.shoppingDay)),
               _Row(
@@ -132,13 +137,35 @@ class SettingsScreen extends ConsumerWidget {
           ),
           const SizedBox(height: 6),
           TextButton(
-            onPressed: soon,
+            onPressed: () => _deleteAccount(context, ref),
             style: TextButton.styleFrom(foregroundColor: const Color(0xFFB3261E), minimumSize: const Size.fromHeight(48)),
             child: Text(l.deleteAccount),
           ),
         ],
       ),
     );
+  }
+
+  Future<void> _editName(BuildContext context, WidgetRef ref, String current) async {
+    final l = context.l10n;
+    final name = await showTextPrompt(context, title: l.yourName, label: l.yourName, confirm: l.save, initial: current);
+    if (name == null || name.trim().isEmpty || !context.mounted) return;
+    try {
+      await ref.read(householdProvider.notifier).setMyName(name);
+    } on HouseholdFailure catch (e) {
+      if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.error(e))));
+    }
+  }
+
+  Future<void> _deleteAccount(BuildContext context, WidgetRef ref) async {
+    final l = context.l10n;
+    if (!await showConfirm(context, message: l.deleteAccountConfirm, confirm: l.delete) || !context.mounted) return;
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      await ref.read(householdProvider.notifier).deleteAccount();
+    } on HouseholdFailure catch (e) {
+      messenger.showSnackBar(SnackBar(content: Text(l.error(e))));
+    }
   }
 }
 

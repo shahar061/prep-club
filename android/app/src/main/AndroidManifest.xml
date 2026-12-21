@@ -1,4 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Supabase sign-in and sync. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <application
         android:label="Prep Club"
         android:name="${applicationName}"

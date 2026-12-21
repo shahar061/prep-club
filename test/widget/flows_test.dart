@@ -10,6 +10,12 @@ void main() {
 
     await tester.tap(find.text('Continue with Google'));
     await tester.pumpAndSettle();
+    // No kitchen yet: set one up, with the Google name prefilled.
+    expect(find.text('Set up your kitchen'), findsOneWidget);
+    expect(find.widgetWithText(TextField, 'Shahar'), findsOneWidget);
+
+    await tester.tap(find.text('Create kitchen'));
+    await tester.pumpAndSettle();
     expect(find.text('Our recipe pool'), findsOneWidget);
     expect(find.text('Crispy gochujang chicken'), findsOneWidget);
   });

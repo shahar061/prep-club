@@ -4,6 +4,9 @@ import 'package:material_ui/material_ui.dart';
 
 import '../features/auth/auth_controller.dart';
 import '../features/auth/login_screen.dart';
+import '../features/household/household_controller.dart';
+import '../features/household/loading_screen.dart';
+import '../features/household/setup_screen.dart';
 import '../features/import/import_screen.dart';
 import '../features/kitchen/kitchen_screen.dart';
 import '../features/plan/plan_screen.dart';
@@ -16,6 +19,8 @@ import 'widgets/app_shell.dart';
 
 abstract final class Routes {
   static const login = '/login';
+  static const loading = '/loading';
+  static const setup = '/setup';
   static const pool = '/pool';
   static const plan = '/plan';
   static const list = '/list';
@@ -29,24 +34,40 @@ abstract final class Routes {
 final _rootKey = GlobalKey<NavigatorState>(debugLabel: 'root');
 
 final routerProvider = Provider<GoRouter>((ref) {
-  // Re-run redirects whenever the sign-in state changes.
-  final authChanges = ValueNotifier<bool>(ref.read(authProvider).signedIn);
-  ref.listen(authProvider, (_, next) => authChanges.value = next.signedIn);
-  ref.onDispose(authChanges.dispose);
+  // Re-run redirects whenever sign-in or the kitchen changes.
+  final changes = ValueNotifier<int>(0);
+  ref.listen(authProvider, (_, _) => changes.value++);
+  ref.listen(householdProvider, (_, _) => changes.value++);
+  ref.onDispose(changes.dispose);
+
+  // Signed out → login. Signed in → wait for the kitchen to load, then set
+  // one up if there is none, else the app.
+  String? gate(String location) {
+    final signedIn = ref.read(authProvider).signedIn;
+    final household = ref.read(householdProvider);
+    final String target;
+    if (!signedIn) {
+      target = Routes.login;
+    } else if (household.isLoading || household.hasError || !household.hasValue) {
+      target = Routes.loading;
+    } else if (household.value == null) {
+      target = Routes.setup;
+    } else {
+      // In the app: anywhere except the gate screens.
+      return const {Routes.login, Routes.loading, Routes.setup}.contains(location) ? Routes.pool : null;
+    }
+    return location == target ? null : target;
+  }
 
   final router = GoRouter(
     navigatorKey: _rootKey,
     initialLocation: Routes.pool,
-    refreshListenable: authChanges,
-    redirect: (context, state) {
-      final signedIn = authChanges.value;
-      final atLogin = state.matchedLocation == Routes.login;
-      if (!signedIn && !atLogin) return Routes.login;
-      if (signedIn && atLogin) return Routes.pool;
-      return null;
-    },
+    refreshListenable: changes,
+    redirect: (context, state) => gate(state.matchedLocation),
     routes: [
       GoRoute(path: Routes.login, builder: (_, _) => const LoginScreen()),
+      GoRoute(path: Routes.loading, builder: (_, _) => const LoadingScreen()),
+      GoRoute(path: Routes.setup, builder: (_, _) => const SetupScreen()),
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => AppShell(shell: shell),
         branches: [

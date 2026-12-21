@@ -1,5 +1,7 @@
 import 'package:flutter/widgets.dart';
 
+import '../data/auth_repository.dart';
+import '../data/household_repository.dart';
 import '../data/models.dart';
 import '../features/kitchen/kitchen_controller.dart';
 import '../l10n/gen/app_localizations.dart';
@@ -12,6 +14,18 @@ extension L10nX on BuildContext {
 
 /// Display helpers that need translations.
 extension LabelsX on AppLocalizations {
+  /// User-facing text for a failed sign-in or kitchen action.
+  String error(Object e) => switch (e) {
+    AuthFailure(kind: AuthFailureKind.invalidEmail) => errInvalidEmail,
+    AuthFailure(kind: AuthFailureKind.wrongCode) => errWrongCode,
+    AuthFailure(kind: AuthFailureKind.tooManyRequests) => errTooMany,
+    AuthFailure(kind: AuthFailureKind.network) || HouseholdFailure(kind: HouseholdFailureKind.network) => errNetwork,
+    HouseholdFailure(kind: HouseholdFailureKind.invalidCode) => errInvalidCode,
+    HouseholdFailure(kind: HouseholdFailureKind.kitchenFull) => errKitchenFull,
+    HouseholdFailure(kind: HouseholdFailureKind.tooManyAttempts) => errTooManyCodes,
+    _ => errUnknown,
+  };
+
   String source(RecipeSource s) => switch (s) {
     RecipeSource.reel => sourceReel,
     RecipeSource.tiktok => sourceTiktok,

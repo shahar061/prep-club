@@ -5,6 +5,8 @@ import '../../core/l10n.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/chunky.dart';
+import '../../core/env.dart';
+import '../../data/auth_repository.dart' show DemoAuthRepository;
 import 'auth_controller.dart';
 
 class LoginScreen extends ConsumerWidget {
@@ -16,6 +18,7 @@ class LoginScreen extends ConsumerWidget {
     final locale = Localizations.localeOf(context);
     final auth = ref.read(authProvider.notifier);
 
+    // Sign in with Apple arrives with the iOS release (Phase 7).
     return Scaffold(
       body: SafeArea(
         child: LayoutBuilder(
@@ -35,23 +38,17 @@ class LoginScreen extends ConsumerWidget {
                   const SizedBox(height: 10),
                   Text(l.loginBody, style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: AppColors.inkSoft)),
                   const SizedBox(height: 28),
-                  ChunkyButton(
-                    label: l.continueApple,
-                    icon: Icons.apple,
-                    color: AppColors.ink,
-                    foreground: AppColors.cream,
-                    onPressed: () => auth.signIn(SignInMethod.apple),
-                  ),
-                  const SizedBox(height: 12),
-                  ChunkyButton(
-                    label: l.continueGoogle,
-                    icon: Icons.g_mobiledata_rounded,
-                    color: AppColors.white,
-                    onPressed: () => auth.signIn(SignInMethod.google),
-                  ),
-                  const SizedBox(height: 6),
+                  if (auth.googleAvailable) ...[
+                    ChunkyButton(
+                      label: l.continueGoogle,
+                      icon: Icons.g_mobiledata_rounded,
+                      color: AppColors.white,
+                      onPressed: () => _google(context, ref),
+                    ),
+                    const SizedBox(height: 6),
+                  ],
                   TextButton(
-                    onPressed: () => auth.signIn(SignInMethod.email),
+                    onPressed: () => EmailSignInSheet.show(context),
                     style: TextButton.styleFrom(foregroundColor: AppColors.ink, minimumSize: const Size.fromHeight(48)),
                     child: Text(l.emailLink, style: const TextStyle(decoration: TextDecoration.underline)),
                   ),
@@ -76,6 +73,148 @@ class LoginScreen extends ConsumerWidget {
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+Future<void> _google(BuildContext context, WidgetRef ref) async {
+  try {
+    await ref.read(authProvider.notifier).signInWithGoogle();
+  } on AuthFailure catch (e) {
+    if (e.kind == AuthFailureKind.cancelled || !context.mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.l10n.error(e))));
+  }
+}
+
+/// Two steps in one sheet: type your email, then the code we mailed you.
+class EmailSignInSheet extends ConsumerStatefulWidget {
+  const EmailSignInSheet({super.key});
+
+  static Future<void> show(BuildContext context) => showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    showDragHandle: true,
+    backgroundColor: AppColors.cream,
+    builder: (_) => const EmailSignInSheet(),
+  );
+
+  @override
+  ConsumerState<EmailSignInSheet> createState() => _EmailSignInSheetState();
+}
+
+class _EmailSignInSheetState extends ConsumerState<EmailSignInSheet> {
+  final _email = TextEditingController();
+  final _code = TextEditingController();
+  bool _codeSent = false;
+  bool _busy = false;
+  String? _error;
+
+  @override
+  void dispose() {
+    _email.dispose();
+    _code.dispose();
+    super.dispose();
+  }
+
+  Future<void> _run(Future<void> Function() action) async {
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    try {
+      await action();
+    } on AuthFailure catch (e) {
+      if (mounted) setState(() => _error = context.l10n.error(e));
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _send() => _run(() async {
+    await ref.read(authProvider.notifier).sendEmailCode(_email.text);
+    _code.clear();
+    if (mounted) setState(() => _codeSent = true);
+  });
+
+  Future<void> _verify() => _run(() async {
+    await ref.read(authProvider.notifier).verifyEmailCode(_email.text, _code.text);
+    if (mounted) Navigator.of(context).pop();
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final locale = Localizations.localeOf(context);
+    final text = Theme.of(context).textTheme;
+
+    return Padding(
+      padding: EdgeInsets.fromLTRB(24, 0, 24, 24 + MediaQuery.viewInsetsOf(context).bottom),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(l.emailTitle, style: AppTheme.display(locale, size: 28)),
+          const SizedBox(height: 6),
+          Text(
+            _codeSent ? l.codeSentTo(_email.text.trim()) : l.emailHint,
+            style: text.bodyMedium?.copyWith(color: AppColors.inkSoft),
+          ),
+          if (_codeSent && !Env.hasBackend) ...[
+            const SizedBox(height: 4),
+            Text(l.demoCodeHint(DemoAuthRepository.demoCode), style: text.bodySmall),
+          ],
+          const SizedBox(height: 16),
+          if (!_codeSent)
+            TextField(
+              key: const Key('email'),
+              controller: _email,
+              autofocus: true,
+              keyboardType: TextInputType.emailAddress,
+              autofillHints: const [AutofillHints.email],
+              autocorrect: false,
+              textDirection: TextDirection.ltr,
+              onSubmitted: (_) => _send(),
+              decoration: InputDecoration(labelText: l.emailField, errorText: _error),
+            )
+          else
+            TextField(
+              key: const Key('code'),
+              controller: _code,
+              autofocus: true,
+              keyboardType: TextInputType.number,
+              autofillHints: const [AutofillHints.oneTimeCode],
+              textDirection: TextDirection.ltr,
+              maxLength: 10,
+              onSubmitted: (_) => _verify(),
+              style: AppTheme.display(const Locale('en'), size: 24),
+              decoration: InputDecoration(labelText: l.codeField, errorText: _error, counterText: ''),
+            ),
+          const SizedBox(height: 16),
+          ChunkyButton(
+            label: _codeSent ? l.verifyCode : l.sendCode,
+            onPressed: _busy ? null : (_codeSent ? _verify : _send),
+            trailing: _busy
+                ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2.5, color: AppColors.ink))
+                : null,
+          ),
+          if (_codeSent)
+            Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              children: [
+                TextButton(
+                  onPressed: _busy ? null : () => setState(() => _codeSent = false),
+                  style: TextButton.styleFrom(foregroundColor: AppColors.ink),
+                  child: Text(l.useOtherEmail),
+                ),
+                TextButton(
+                  onPressed: _busy ? null : _send,
+                  style: TextButton.styleFrom(foregroundColor: AppColors.ink),
+                  child: Text(l.resendCode),
+                ),
+              ],
+            ),
+        ],
       ),
     );
   }

@@ -11,7 +11,7 @@ import '../../data/models.dart';
 import '../../data/plan_repository.dart';
 import '../../data/recipes_repository.dart';
 import '../../data/shopping_repository.dart';
-import '../kitchen/kitchen_controller.dart';
+import '../household/household_controller.dart';
 
 class RecipeScreen extends ConsumerStatefulWidget {
   const RecipeScreen({super.key, required this.recipeId});
@@ -49,7 +49,7 @@ class _RecipeScreenState extends ConsumerState<RecipeScreen> {
     final onMenu = menu.any((m) => m.recipeId == recipe.id);
     final portions = _portions ?? recipe.portions;
     final factor = portions / recipe.portions;
-    final initials = ref.watch(kitchenProvider.select((k) => k.memberInitials));
+    final initials = ref.watch(memberInitialsProvider);
 
     return Scaffold(
       body: CustomScrollView(

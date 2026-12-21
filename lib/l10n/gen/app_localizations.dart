@@ -128,13 +128,13 @@ abstract class AppLocalizations {
   /// No description provided for @emailLink.
   ///
   /// In en, this message translates to:
-  /// **'Email me a sign-in link'**
+  /// **'Sign in with an email code'**
   String get emailLink;
 
   /// No description provided for @inviteHint.
   ///
   /// In en, this message translates to:
-  /// **'Got an invite code from your partner? You\'ll join their kitchen right after signing in.'**
+  /// **'Got an invite code from your partner? You\'ll enter it right after signing in.'**
   String get inviteHint;
 
   /// No description provided for @navPool.
@@ -1120,6 +1120,300 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You'**
   String get you;
+
+  /// No description provided for @emailTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with email'**
+  String get emailTitle;
+
+  /// No description provided for @emailHint.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll email you a one-time code. No password to remember.'**
+  String get emailHint;
+
+  /// No description provided for @emailField.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get emailField;
+
+  /// No description provided for @sendCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Send code'**
+  String get sendCode;
+
+  /// No description provided for @codeSentTo.
+  ///
+  /// In en, this message translates to:
+  /// **'We sent a code to {email}'**
+  String codeSentTo(String email);
+
+  /// No description provided for @codeField.
+  ///
+  /// In en, this message translates to:
+  /// **'Code from the email'**
+  String get codeField;
+
+  /// No description provided for @verifyCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get verifyCode;
+
+  /// No description provided for @useOtherEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Use another email'**
+  String get useOtherEmail;
+
+  /// No description provided for @resendCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a new code'**
+  String get resendCode;
+
+  /// No description provided for @demoCodeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo mode: the code is {code}'**
+  String demoCodeHint(String code);
+
+  /// No description provided for @errInvalidEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'That email doesn\'t look right.'**
+  String get errInvalidEmail;
+
+  /// No description provided for @errWrongCode.
+  ///
+  /// In en, this message translates to:
+  /// **'That code didn\'t work. Check it or ask for a new one.'**
+  String get errWrongCode;
+
+  /// No description provided for @errTooMany.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many tries. Wait a few minutes and try again.'**
+  String get errTooMany;
+
+  /// No description provided for @errNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t reach the server. Check your connection.'**
+  String get errNetwork;
+
+  /// No description provided for @errUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Try again.'**
+  String get errUnknown;
+
+  /// No description provided for @loadingKitchen.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening your kitchen…'**
+  String get loadingKitchen;
+
+  /// No description provided for @retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get retry;
+
+  /// No description provided for @setupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up your kitchen'**
+  String get setupTitle;
+
+  /// No description provided for @setupBody.
+  ///
+  /// In en, this message translates to:
+  /// **'One kitchen per couple: you share the recipe pool, the menu and the shopping list.'**
+  String get setupBody;
+
+  /// No description provided for @yourName.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name'**
+  String get yourName;
+
+  /// No description provided for @yourNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'So your partner knows who picked what'**
+  String get yourNameHint;
+
+  /// No description provided for @createKitchen.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a new kitchen'**
+  String get createKitchen;
+
+  /// No description provided for @createKitchenHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ll get a code to send your partner.'**
+  String get createKitchenHint;
+
+  /// No description provided for @kitchenName.
+  ///
+  /// In en, this message translates to:
+  /// **'Kitchen name'**
+  String get kitchenName;
+
+  /// No description provided for @defaultKitchenName.
+  ///
+  /// In en, this message translates to:
+  /// **'Our kitchen'**
+  String get defaultKitchenName;
+
+  /// No description provided for @createCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Create kitchen'**
+  String get createCta;
+
+  /// No description provided for @joinKitchen.
+  ///
+  /// In en, this message translates to:
+  /// **'Join my partner\'s kitchen'**
+  String get joinKitchen;
+
+  /// No description provided for @joinKitchenHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask them for the code on their Kitchen tab.'**
+  String get joinKitchenHint;
+
+  /// No description provided for @inviteCodeField.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite code'**
+  String get inviteCodeField;
+
+  /// No description provided for @joinCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Join kitchen'**
+  String get joinCta;
+
+  /// No description provided for @errInvalidCode.
+  ///
+  /// In en, this message translates to:
+  /// **'No kitchen has that code. Check it and try again.'**
+  String get errInvalidCode;
+
+  /// No description provided for @errKitchenFull.
+  ///
+  /// In en, this message translates to:
+  /// **'That kitchen is full.'**
+  String get errKitchenFull;
+
+  /// No description provided for @errTooManyCodes.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many wrong codes. Try again in an hour.'**
+  String get errTooManyCodes;
+
+  /// No description provided for @errNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your name first.'**
+  String get errNameRequired;
+
+  /// No description provided for @inviteWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Send this to your partner so you share one pool.'**
+  String get inviteWaiting;
+
+  /// No description provided for @inviteShareText.
+  ///
+  /// In en, this message translates to:
+  /// **'Join our kitchen on Prep Club with the code {code}'**
+  String inviteShareText(String code);
+
+  /// No description provided for @membersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Kitchen members'**
+  String get membersTitle;
+
+  /// No description provided for @youSuffix.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (you)'**
+  String youSuffix(String name);
+
+  /// No description provided for @newCode.
+  ///
+  /// In en, this message translates to:
+  /// **'New code'**
+  String get newCode;
+
+  /// No description provided for @newCodeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Makes a fresh code. The old one stops working.'**
+  String get newCodeHint;
+
+  /// No description provided for @joinOtherKitchen.
+  ///
+  /// In en, this message translates to:
+  /// **'Join a different kitchen'**
+  String get joinOtherKitchen;
+
+  /// No description provided for @leaveKitchen.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave this kitchen'**
+  String get leaveKitchen;
+
+  /// No description provided for @leaveKitchenConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave {kitchen}? If you\'re the last one in it, it\'s deleted.'**
+  String leaveKitchenConfirm(String kitchen);
+
+  /// No description provided for @switchKitchenConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Joining another kitchen takes you out of {kitchen}. If you\'re the last one in it, it\'s deleted.'**
+  String switchKitchenConfirm(String kitchen);
+
+  /// No description provided for @leave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get leave;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @deleteAccountConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'This deletes your account and signs you out. Your partner keeps the kitchen.'**
+  String get deleteAccountConfirm;
+
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
 }
 
 class _AppLocalizationsDelegate
