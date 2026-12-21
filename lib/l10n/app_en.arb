@@ -1,0 +1,405 @@
+{
+  "@@locale": "en",
+  "appName": "Prep Club",
+  "tagline": "Turn reels into next week's menu.",
+  "loginBody": "Save the recipes you find, pick the week's dishes together, and walk into the supermarket with one list.",
+  "continueApple": "Continue with Apple",
+  "continueGoogle": "Continue with Google",
+  "emailLink": "Email me a sign-in link",
+  "inviteHint": "Got an invite code from your partner? You'll join their kitchen right after signing in.",
+  "navPool": "Pool",
+  "navPlan": "Plan",
+  "navList": "List",
+  "navKitchen": "Kitchen",
+  "cookDayIn": "{days, plural, =0{Cook day is today!} =1{Cook day is tomorrow} other{Cook day in {days} days}}",
+  "@cookDayIn": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "poolTitle": "Our recipe pool",
+  "streakShort": "{weeks} wk",
+  "@streakShort": {
+    "placeholders": {
+      "weeks": {
+        "type": "int"
+      }
+    }
+  },
+  "streakLabel": "{weeks}-week cook-day streak",
+  "@streakLabel": {
+    "placeholders": {
+      "weeks": {
+        "type": "int"
+      }
+    }
+  },
+  "nextWeeksMenu": "Next week's menu",
+  "ofTotal": "{count} / {total}",
+  "@ofTotal": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "partnerSwiped": "Partner swiped {count}. Your turn!",
+  "@partnerSwiped": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "planTogether": "Plan together",
+  "searchHint": "Search {count} recipes",
+  "@searchHint": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "addFromLink": "Add a recipe from a link",
+  "filterAll": "All",
+  "filterNotTried": "Not tried yet",
+  "filterQuick": "Under 30 min",
+  "filterVeggie": "Veggie",
+  "sourceReel": "Reel",
+  "sourceTiktok": "TikTok",
+  "sourceManual": "Typed in",
+  "badgeNew": "NEW",
+  "minutesShort": "{minutes} min",
+  "@minutesShort": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "hoursShort": "{hours} h",
+  "@hoursShort": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "portions": "{count, plural, =1{1 portion} other{{count} portions}}",
+  "@portions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cookedTimes": "cooked {count}×",
+  "@cookedTimes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "lovedIt": "loved it",
+  "freezesWell": "freezes well",
+  "notTriedYet": "not tried yet",
+  "emptyPoolTitle": "No recipes here yet",
+  "emptyPoolBody": "Try another filter, or add one from a reel.",
+  "importTitle": "Add a recipe",
+  "importIntro": "Paste a link to an Instagram reel or a TikTok. We grab the video and turn it into a recipe card.",
+  "importLinkLabel": "Link",
+  "importPaste": "Paste",
+  "importStart": "Cook it up",
+  "importSharedFrom": "Shared from {source}",
+  "@importSharedFrom": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "importCooking": "Cooking up your recipe…",
+  "importStepFetch": "Grabbed the video and caption",
+  "importStepWatch": "Watched and listened",
+  "importStepWrite": "Writing ingredients and steps",
+  "importDraft": "Draft",
+  "importCounts": "{ingredients} ingredients · {steps} steps",
+  "@importCounts": {
+    "placeholders": {
+      "ingredients": {
+        "type": "int"
+      },
+      "steps": {
+        "type": "int"
+      }
+    }
+  },
+  "importGuessNote": "The amount of {name} wasn't said. We guessed: you can fix it on the recipe.",
+  "@importGuessNote": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "importSave": "Save to our pool",
+  "xpGain": "+{xp} XP",
+  "@xpGain": {
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "importCloseHint": "You can close the app. We'll ping you when it's ready.",
+  "importNotSupported": "That link isn't from Instagram or TikTok.",
+  "importTip": "Soon: tap Share on any reel and pick Prep Club.",
+  "importSaved": "Saved to the pool!",
+  "importAnother": "Try another link",
+  "watchVideo": "Watch video",
+  "difficultyEasy": "Easy",
+  "difficultyMedium": "Medium",
+  "difficultyHard": "Hard",
+  "freezesOk": "Freezes OK",
+  "notCookedYet": "Not cooked yet",
+  "cookedCount": "Cooked {count}×",
+  "@cookedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ingredients": "Ingredients",
+  "steps": "Steps",
+  "addToNextWeek": "Add to next week",
+  "onNextWeeksMenu": "On next week's menu",
+  "fewerPortions": "Fewer portions",
+  "morePortions": "More portions",
+  "guessedAmount": "Guessed amount: check it",
+  "recipeNotFound": "This recipe isn't in the pool anymore.",
+  "back": "Back",
+  "pickedOf": "{count} of {total} picked",
+  "@pickedOf": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "planTitle": "What are we cooking?",
+  "planSubtitle": "When you both say yes, it goes on the menu.",
+  "partnerSaidYes": "Partner said yes",
+  "swipeNo": "Not this week",
+  "swipeYes": "Yes, let's cook it",
+  "itsAMatch": "It's a match!",
+  "matchBody": "You both want {name}. It's on next week's menu.",
+  "@matchBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "xpForBoth": "+{xp} XP for both of you",
+  "@xpForBoth": {
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "keepSwiping": "Keep swiping",
+  "seeMenu": "See the menu",
+  "deckEmptyTitle": "You've seen them all",
+  "deckEmptyBody": "Add more recipes, or go back through the ones you skipped.",
+  "startOver": "Start over",
+  "cookDayDate": "Cook day: {date}",
+  "@cookDayDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dishesOf": "{count} / {total} dishes",
+  "@dishesOf": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "portionsTotal": "{count} portions",
+  "@portionsTotal": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cookTimeTotal": "~{hours} h cook time",
+  "@cookTimeTotal": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "pickOneMore": "Pick one more (or surprise us)",
+  "buildList": "Build shopping list",
+  "buildListHint": "{count} items, merged and grouped by aisle",
+  "@buildListHint": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "removeDish": "Remove from menu",
+  "menuEmpty": "Nothing on the menu yet. Swipe to plan together.",
+  "shoppingTitle": "Shopping list",
+  "inCart": "{done} of {total} in the cart",
+  "@inCart": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "aisleVeg": "Veg & fruit",
+  "aisleMeat": "Meat & fish",
+  "aisleDairy": "Dairy & eggs",
+  "aisleBakery": "Bakery",
+  "aislePantry": "Pantry",
+  "aisleFrozen": "Frozen",
+  "aisleOther": "Other",
+  "listEmpty": "Your list is empty. Add dishes to next week's menu first.",
+  "inDishes": "in {count} dishes",
+  "@inDishes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "allInCart": "All in the cart. Nice teamwork!",
+  "uncheckAll": "Uncheck all",
+  "kitchenTitle": "Our kitchen",
+  "levelN": "Level {level}",
+  "@levelN": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "levelName1": "Dishwashers",
+  "levelName2": "Line cooks",
+  "levelName3": "Prep cooks",
+  "levelName4": "Sous chefs",
+  "levelName5": "Head chefs",
+  "levelName6": "Executive chefs",
+  "levelName7": "Kitchen legends",
+  "xpToNext": "{xp} / {next} XP to {name}",
+  "@xpToNext": {
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      },
+      "next": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "maxLevel": "Top level reached!",
+  "streakTitle": "Cook-day streak",
+  "weeksInARow": "{count} weeks",
+  "@weeksInARow": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "skipExplainer": "Dashed week = a skip you used. You get one free skip a month, so a holiday never breaks the streak.",
+  "badgesTitle": "Badges",
+  "badgeFirstReel": "First reel",
+  "badgeFreezerHero": "Freezer hero",
+  "badgeTenNew": "10 new dishes",
+  "badgeVeggieWeek": "Veggie week",
+  "badgePerfectMonth": "Perfect month",
+  "badgeLocked": "{name} (locked)",
+  "@badgeLocked": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "statCooked": "dishes cooked",
+  "statInPool": "in the pool",
+  "statNeverTried": "never tried",
+  "inviteTitle": "Kitchen invite code",
+  "share": "Share",
+  "codeCopied": "Invite code copied",
+  "settingsTitle": "Settings",
+  "profile": "Your profile",
+  "profileHint": "Name, photo, sign-in method",
+  "language": "Language",
+  "english": "English",
+  "hebrew": "עברית",
+  "recipesWrittenIn": "Recipes written in",
+  "sameAsApp": "Same as app",
+  "units": "Units",
+  "metric": "Metric (g, ml)",
+  "ourKitchen": "Our kitchen",
+  "members": "Members",
+  "membersValue": "{count} · Invite",
+  "@membersValue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cookDay": "Cook day",
+  "shoppingDay": "Shopping day",
+  "dishesPerWeek": "Dishes per week",
+  "notificationsAndFun": "Notifications and fun",
+  "notifPlan": "Planning nudge",
+  "notifPlanHint": "Thursday 19:00",
+  "notifList": "Shopping list ready",
+  "notifListHint": "Friday morning",
+  "notifReady": "Recipe imported",
+  "notifReadyHint": "When a reel is processed",
+  "notifStreak": "Streak reminder",
+  "notifStreakHint": "Saturday if nothing is marked",
+  "notifParty": "Celebrations",
+  "notifPartyHint": "Confetti and sounds on a match",
+  "haptics": "Haptics",
+  "hapticsHint": "Little buzz on taps",
+  "pushLimit": "We send at most 3 notifications a week.",
+  "signOut": "Sign out",
+  "deleteAccount": "Delete account and data",
+  "comingSoon": "Coming soon",
+  "you": "You"
+}
