@@ -33,7 +33,7 @@ The Google button only shows when `GOOGLE_WEB_CLIENT_ID` is set.
 
 1. In [Google Cloud Console](https://console.cloud.google.com/), create a project and set up the **OAuth consent screen** (External, add yourselves as test users).
 2. **Credentials → Create credentials → OAuth client ID**:
-   - Type **Android**, package `com.shahar061.prepclub`, SHA-1 `7D:12:E1:2E:C2:B4:61:0C:D7:6D:74:11:F6:83:9A:42:4D:43:58:57` (the shared debug key in `android/app`).
+   - Type **Android**, package `com.shahar061.prepclub`, SHA-1 `F8:74:CC:91:64:A6:F3:23:9F:A1:70:22:4A:E2:30:3C:E5:7A:5D:0E` (the test-build signing key that GitHub Actions uses; an app built with another key needs its own SHA-1 here).
    - Type **Web application** (no redirect needed). Copy its client ID.
 3. In Supabase, **Authentication → Sign In / Providers → Google**: turn it on, paste the **web** client ID into *Client IDs*, and save.
 4. Add the web client ID as the `GOOGLE_WEB_CLIENT_ID` Actions variable (and in `env.json`).

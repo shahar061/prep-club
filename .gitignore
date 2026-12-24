@@ -48,5 +48,18 @@ app.*.map.json
 .widget_preview/
 test/_shots/
 
+# Secrets and signing files. This repository is public: never commit them.
+.env
+.env.*
+!.env.example
 # Local build config (see env.example.json)
 env.json
+key.properties
+*.jks
+*.keystore
+*.p8
+*.p12
+*.mobileprovision
+google-services.json
+GoogleService-Info.plist
+*service-account*.json
