@@ -56,8 +56,19 @@ jobs:
           printf 'storeFile=test-builds.jks\nstorePassword=%s\nkeyAlias=testbuilds\nkeyPassword=%s\n' \
             "$KEYSTORE_PASSWORD" "$KEYSTORE_PASSWORD" > android/key.properties
 
+      # Supabase and Google settings come from the repository's Actions
+      # variables (Settings > Secrets and variables > Actions > Variables).
+      # Without them the APK runs in demo mode, with nothing leaving the phone.
       - name: Build APK
-        run: flutter build apk --release --build-number=${{ github.run_number }}
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
+          GOOGLE_WEB_CLIENT_ID: ${{ vars.GOOGLE_WEB_CLIENT_ID }}
+        run: |
+          flutter build apk --release --build-number=${{ github.run_number }} \
+            --dart-define=SUPABASE_URL="$SUPABASE_URL" \
+            --dart-define=SUPABASE_PUBLISHABLE_KEY="$SUPABASE_PUBLISHABLE_KEY" \
+            --dart-define=GOOGLE_WEB_CLIENT_ID="$GOOGLE_WEB_CLIENT_ID"
 
       - name: Publish to a GitHub pre-release
         env:

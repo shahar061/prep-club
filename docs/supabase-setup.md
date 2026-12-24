@@ -1,0 +1,45 @@
+# Supabase setup (Phase 2)
+
+Everything here fits Supabase's free plan. Takes about 10 minutes. Until it's done the app runs in demo mode: sign-in and the kitchen stay on the phone (demo email code: `123456`).
+
+## 1. Create the project
+
+1. Sign in at [supabase.com](https://supabase.com/dashboard) and click **New project**. Pick the free plan and a region near you (Frankfurt is closest to Israel).
+2. Open **SQL Editor**, paste all of [`supabase/migrations/20261221000000_kitchens.sql`](../supabase/migrations/20261221000000_kitchens.sql) and click **Run**.
+
+## 2. Turn on the email code
+
+1. **Authentication → Sign In / Providers → Email**: keep it on.
+2. **Authentication → Emails → Templates**: in both **Magic link** and **Confirm signup**, replace the body with something like:
+
+   ```html
+   <h2>Your Prep Club code</h2>
+   <p>Type this code in the app: <strong>{{ .Token }}</strong></p>
+   ```
+
+   The app asks for the code, so the email needs `{{ .Token }}` rather than a link.
+3. Supabase's built-in mailer only sends to people on your Supabase team, and only a few emails an hour. For the two of you, either invite your partner under **Organization → Team**, or add your own SMTP under **Authentication → Emails → SMTP settings** (a Gmail app password works and is free).
+
+## 3. Put the keys in the builds
+
+From **Project Settings → API keys**, copy the **Project URL** and the **publishable key** (`sb_publishable_…`; the older "anon" key also works). Both are meant to be in the app; row-level security protects the data.
+
+- **GitHub builds:** in the repo, **Settings → Secrets and variables → Actions → Variables**, add `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`. The next APK build picks them up.
+- **Running locally:** copy `env.example.json` to `env.json`, fill it in, and run `flutter run --dart-define-from-file=env.json`.
+
+## 4. Google sign-in (optional)
+
+The Google button only shows when `GOOGLE_WEB_CLIENT_ID` is set.
+
+1. In [Google Cloud Console](https://console.cloud.google.com/), create a project and set up the **OAuth consent screen** (External, add yourselves as test users).
+2. **Credentials → Create credentials → OAuth client ID**:
+   - Type **Android**, package `com.shahar061.prepclub`, SHA-1 `F8:74:CC:91:64:A6:F3:23:9F:A1:70:22:4A:E2:30:3C:E5:7A:5D:0E` (the test-build signing key that GitHub Actions uses; an app built with another key needs its own SHA-1 here).
+   - Type **Web application** (no redirect needed). Copy its client ID.
+3. In Supabase, **Authentication → Sign In / Providers → Google**: turn it on, paste the **web** client ID into *Client IDs*, and save.
+4. Add the web client ID as the `GOOGLE_WEB_CLIENT_ID` Actions variable (and in `env.json`).
+
+Sign in with Apple comes with the iOS release.
+
+## Testing the database locally
+
+`scripts/test_db.sh` applies the migrations to a throwaway Postgres database (with a stub of Supabase's `auth` schema) and checks the row-level security and kitchen functions. CI runs it on every pull request.

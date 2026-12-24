@@ -26,11 +26,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get continueGoogle => 'Continue with Google';
 
   @override
-  String get emailLink => 'Email me a sign-in link';
+  String get emailLink => 'Sign in with an email code';
 
   @override
   String get inviteHint =>
-      'Got an invite code from your partner? You\'ll join their kitchen right after signing in.';
+      'Got an invite code from your partner? You\'ll enter it right after signing in.';
 
   @override
   String get navPool => 'Pool';
@@ -601,4 +601,169 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get you => 'You';
+
+  @override
+  String get emailTitle => 'Sign in with email';
+
+  @override
+  String get emailHint =>
+      'We\'ll email you a one-time code. No password to remember.';
+
+  @override
+  String get emailField => 'Email';
+
+  @override
+  String get sendCode => 'Send code';
+
+  @override
+  String codeSentTo(String email) {
+    return 'We sent a code to $email';
+  }
+
+  @override
+  String get codeField => 'Code from the email';
+
+  @override
+  String get verifyCode => 'Sign in';
+
+  @override
+  String get useOtherEmail => 'Use another email';
+
+  @override
+  String get resendCode => 'Send a new code';
+
+  @override
+  String demoCodeHint(String code) {
+    return 'Demo mode: the code is $code';
+  }
+
+  @override
+  String get errInvalidEmail => 'That email doesn\'t look right.';
+
+  @override
+  String get errWrongCode =>
+      'That code didn\'t work. Check it or ask for a new one.';
+
+  @override
+  String get errTooMany => 'Too many tries. Wait a few minutes and try again.';
+
+  @override
+  String get errNetwork => 'Can\'t reach the server. Check your connection.';
+
+  @override
+  String get errUnknown => 'Something went wrong. Try again.';
+
+  @override
+  String get loadingKitchen => 'Opening your kitchen…';
+
+  @override
+  String get retry => 'Try again';
+
+  @override
+  String get setupTitle => 'Set up your kitchen';
+
+  @override
+  String get setupBody =>
+      'One kitchen per couple: you share the recipe pool, the menu and the shopping list.';
+
+  @override
+  String get yourName => 'Your name';
+
+  @override
+  String get yourNameHint => 'So your partner knows who picked what';
+
+  @override
+  String get createKitchen => 'Start a new kitchen';
+
+  @override
+  String get createKitchenHint => 'You\'ll get a code to send your partner.';
+
+  @override
+  String get kitchenName => 'Kitchen name';
+
+  @override
+  String get defaultKitchenName => 'Our kitchen';
+
+  @override
+  String get createCta => 'Create kitchen';
+
+  @override
+  String get joinKitchen => 'Join my partner\'s kitchen';
+
+  @override
+  String get joinKitchenHint => 'Ask them for the code on their Kitchen tab.';
+
+  @override
+  String get inviteCodeField => 'Invite code';
+
+  @override
+  String get joinCta => 'Join kitchen';
+
+  @override
+  String get errInvalidCode =>
+      'No kitchen has that code. Check it and try again.';
+
+  @override
+  String get errKitchenFull => 'That kitchen is full.';
+
+  @override
+  String get errTooManyCodes => 'Too many wrong codes. Try again in an hour.';
+
+  @override
+  String get errNameRequired => 'Add your name first.';
+
+  @override
+  String get inviteWaiting =>
+      'Send this to your partner so you share one pool.';
+
+  @override
+  String inviteShareText(String code) {
+    return 'Join our kitchen on Prep Club with the code $code';
+  }
+
+  @override
+  String get membersTitle => 'Kitchen members';
+
+  @override
+  String youSuffix(String name) {
+    return '$name (you)';
+  }
+
+  @override
+  String get newCode => 'New code';
+
+  @override
+  String get newCodeHint => 'Makes a fresh code. The old one stops working.';
+
+  @override
+  String get joinOtherKitchen => 'Join a different kitchen';
+
+  @override
+  String get leaveKitchen => 'Leave this kitchen';
+
+  @override
+  String leaveKitchenConfirm(String kitchen) {
+    return 'Leave $kitchen? If you\'re the last one in it, it\'s deleted.';
+  }
+
+  @override
+  String switchKitchenConfirm(String kitchen) {
+    return 'Joining another kitchen takes you out of $kitchen. If you\'re the last one in it, it\'s deleted.';
+  }
+
+  @override
+  String get leave => 'Leave';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get deleteAccountConfirm =>
+      'This deletes your account and signs you out. Your partner keeps the kitchen.';
+
+  @override
+  String get delete => 'Delete';
 }

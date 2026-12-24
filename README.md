@@ -13,7 +13,7 @@ Design canvas: https://claude.ai/artifact/P8cL4sHJyktrzmdeXdfuSX
 | Phase | What lands | Status |
 |---|---|---|
 | 1 | App shell: theme, English/Hebrew + RTL, navigation, every screen on sample data | Done |
-| 2 | Supabase: sign-in (Apple, Google, email link), shared kitchen, invite codes | Next |
+| 2 | Supabase: sign-in (email code, Google; Apple with iOS), shared kitchen, invite codes | In review |
 | 3 | Recipe pool stored in Supabase, live sync between both phones | |
 | 4 | Import: share sheet → Cloud Run worker (yt-dlp) → LLM via OpenRouter → recipe | |
 | 5 | Real swipe matching, weekly menu, shopping list synced while shopping | |
@@ -27,11 +27,12 @@ flutter pub get
 flutter run
 ```
 
-Phase 1 has no backend: sign-in buttons just remember you locally, and the pool, menu, partner swipes and XP are sample data (`lib/data/sample_data.dart`). Importing a link simulates the pipeline and adds a sample recipe.
+Sign-in and the shared kitchen use Supabase: follow [docs/supabase-setup.md](docs/supabase-setup.md), then run with `flutter run --dart-define-from-file=env.json`. Without those keys the app runs in demo mode, with sign-in and the kitchen kept on the phone (the demo email code is `123456`). The pool, menu, partner swipes and XP are still sample data (`lib/data/sample_data.dart`) until later phases. Importing a link simulates the pipeline and adds a sample recipe.
 
 ```sh
 flutter analyze
 flutter test test/unit test/widget
+scripts/test_db.sh   # database rules, needs a local Postgres
 ```
 
 ## Test builds on your phone

@@ -1,42 +1,47 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../settings/settings_controller.dart';
+import '../../data/auth_repository.dart';
+import '../../data/backend.dart';
 
-enum SignInMethod { apple, google, email }
+export '../../data/auth_repository.dart' show AppUser, AuthFailure, AuthFailureKind;
 
 class AuthState {
-  const AuthState({this.signedIn = false, this.displayName, this.method});
+  const AuthState({this.user});
 
-  final bool signedIn;
-  final String? displayName;
-  final SignInMethod? method;
+  final AppUser? user;
+
+  bool get signedIn => user != null;
 }
 
-/// Phase 1 stand-in for Supabase Auth: remembers a local "signed in" flag so
-/// the flows can be tried end to end. Replaced by real sign-in in Phase 2.
+/// Who is signed in. Follows the auth repository, so a session that expires
+/// or is revoked elsewhere signs the app out too.
 class AuthController extends Notifier<AuthState> {
-  static const _kSignedIn = 'auth.signedIn';
-  static const _kMethod = 'auth.method';
+  AuthRepository get _repo => ref.read(authRepositoryProvider);
 
   @override
   AuthState build() {
-    final prefs = ref.watch(sharedPrefsProvider);
-    final signedIn = prefs.getBool(_kSignedIn) ?? false;
-    final method = prefs.getString(_kMethod);
-    return AuthState(signedIn: signedIn, method: method == null ? null : SignInMethod.values.byName(method));
+    final repo = ref.watch(authRepositoryProvider);
+    final sub = repo.userChanges.listen((user) => state = AuthState(user: user));
+    ref.onDispose(sub.cancel);
+    return AuthState(user: repo.currentUser);
   }
 
-  Future<void> signIn(SignInMethod method) async {
-    final prefs = ref.read(sharedPrefsProvider);
-    await prefs.setBool(_kSignedIn, true);
-    await prefs.setString(_kMethod, method.name);
-    state = AuthState(signedIn: true, method: method);
+  bool get googleAvailable => _repo.googleAvailable;
+
+  Future<void> sendEmailCode(String email) => _repo.sendEmailCode(email);
+
+  Future<void> verifyEmailCode(String email, String code) async {
+    await _repo.verifyEmailCode(email, code);
+    state = AuthState(user: _repo.currentUser);
+  }
+
+  Future<void> signInWithGoogle() async {
+    await _repo.signInWithGoogle();
+    state = AuthState(user: _repo.currentUser);
   }
 
   Future<void> signOut() async {
-    final prefs = ref.read(sharedPrefsProvider);
-    await prefs.remove(_kSignedIn);
-    await prefs.remove(_kMethod);
+    await _repo.signOut();
     state = const AuthState();
   }
 }

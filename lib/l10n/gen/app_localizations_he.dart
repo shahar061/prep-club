@@ -26,11 +26,11 @@ class AppLocalizationsHe extends AppLocalizations {
   String get continueGoogle => 'המשך עם Google';
 
   @override
-  String get emailLink => 'שלחו לי קישור כניסה במייל';
+  String get emailLink => 'כניסה עם קוד במייל';
 
   @override
   String get inviteHint =>
-      'קיבלתם קוד הזמנה מבן/בת הזוג? תצטרפו למטבח שלהם מיד אחרי הכניסה.';
+      'קיבלתם קוד הזמנה מבן/בת הזוג? מזינים אותו מיד אחרי הכניסה.';
 
   @override
   String get navPool => 'מאגר';
@@ -599,4 +599,165 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get you => 'את/ה';
+
+  @override
+  String get emailTitle => 'כניסה עם מייל';
+
+  @override
+  String get emailHint => 'נשלח לכם קוד חד־פעמי במייל. בלי סיסמה לזכור.';
+
+  @override
+  String get emailField => 'מייל';
+
+  @override
+  String get sendCode => 'שלחו קוד';
+
+  @override
+  String codeSentTo(String email) {
+    return 'שלחנו קוד אל $email';
+  }
+
+  @override
+  String get codeField => 'הקוד מהמייל';
+
+  @override
+  String get verifyCode => 'כניסה';
+
+  @override
+  String get useOtherEmail => 'מייל אחר';
+
+  @override
+  String get resendCode => 'שלחו קוד חדש';
+
+  @override
+  String demoCodeHint(String code) {
+    return 'מצב הדגמה: הקוד הוא $code';
+  }
+
+  @override
+  String get errInvalidEmail => 'כתובת המייל לא נראית תקינה.';
+
+  @override
+  String get errWrongCode => 'הקוד לא עבד. בדקו אותו או בקשו קוד חדש.';
+
+  @override
+  String get errTooMany => 'יותר מדי ניסיונות. חכו כמה דקות ונסו שוב.';
+
+  @override
+  String get errNetwork => 'אין חיבור לשרת. בדקו את החיבור לאינטרנט.';
+
+  @override
+  String get errUnknown => 'משהו השתבש. נסו שוב.';
+
+  @override
+  String get loadingKitchen => 'פותחים את המטבח שלכם…';
+
+  @override
+  String get retry => 'נסו שוב';
+
+  @override
+  String get setupTitle => 'מקימים את המטבח';
+
+  @override
+  String get setupBody =>
+      'מטבח אחד לזוג: מאגר המתכונים, התפריט ורשימת הקניות משותפים.';
+
+  @override
+  String get yourName => 'השם שלכם';
+
+  @override
+  String get yourNameHint => 'כדי שבן/בת הזוג ידעו מי בחר מה';
+
+  @override
+  String get createKitchen => 'פותחים מטבח חדש';
+
+  @override
+  String get createKitchenHint => 'תקבלו קוד לשלוח לבן/בת הזוג.';
+
+  @override
+  String get kitchenName => 'שם המטבח';
+
+  @override
+  String get defaultKitchenName => 'המטבח שלנו';
+
+  @override
+  String get createCta => 'יצירת מטבח';
+
+  @override
+  String get joinKitchen => 'מצטרפים למטבח של בן/בת הזוג';
+
+  @override
+  String get joinKitchenHint => 'בקשו מהם את הקוד מלשונית המטבח.';
+
+  @override
+  String get inviteCodeField => 'קוד הזמנה';
+
+  @override
+  String get joinCta => 'הצטרפות למטבח';
+
+  @override
+  String get errInvalidCode => 'אין מטבח עם הקוד הזה. בדקו ונסו שוב.';
+
+  @override
+  String get errKitchenFull => 'המטבח הזה מלא.';
+
+  @override
+  String get errTooManyCodes => 'יותר מדי קודים שגויים. נסו שוב בעוד שעה.';
+
+  @override
+  String get errNameRequired => 'קודם הוסיפו את השם שלכם.';
+
+  @override
+  String get inviteWaiting => 'שלחו את זה לבן/בת הזוג כדי לחלוק מאגר אחד.';
+
+  @override
+  String inviteShareText(String code) {
+    return 'הצטרפו למטבח שלנו ב-Prep Club עם הקוד $code';
+  }
+
+  @override
+  String get membersTitle => 'חברי המטבח';
+
+  @override
+  String youSuffix(String name) {
+    return '$name (את/ה)';
+  }
+
+  @override
+  String get newCode => 'קוד חדש';
+
+  @override
+  String get newCodeHint => 'יוצר קוד חדש. הקוד הישן יפסיק לעבוד.';
+
+  @override
+  String get joinOtherKitchen => 'הצטרפות למטבח אחר';
+
+  @override
+  String get leaveKitchen => 'עזיבת המטבח';
+
+  @override
+  String leaveKitchenConfirm(String kitchen) {
+    return 'לעזוב את $kitchen? אם אתם האחרונים בו, הוא יימחק.';
+  }
+
+  @override
+  String switchKitchenConfirm(String kitchen) {
+    return 'הצטרפות למטבח אחר מוציאה אתכם מ$kitchen. אם אתם האחרונים בו, הוא יימחק.';
+  }
+
+  @override
+  String get leave => 'עזיבה';
+
+  @override
+  String get cancel => 'ביטול';
+
+  @override
+  String get save => 'שמירה';
+
+  @override
+  String get deleteAccountConfirm =>
+      'פעולה זו מוחקת את החשבון ומנתקת אתכם. בן/בת הזוג נשארים עם המטבח.';
+
+  @override
+  String get delete => 'מחיקה';
 }

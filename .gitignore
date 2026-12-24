@@ -52,6 +52,7 @@ test/_shots/
 .env
 .env.*
 !.env.example
+# Local build config (see env.example.json)
 env.json
 key.properties
 *.jks
