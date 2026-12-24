@@ -1,4 +1,6 @@
-# Import worker
+# Import worker (not used)
+
+> Replaced by [`import-api/`](../import-api), which needs no Google Cloud billing. This was never deployed, and the app no longer talks to it.
 
 Turns a reel, a TikTok or a video file into a draft recipe. A small Python service on Google Cloud Run:
 

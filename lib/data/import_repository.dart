@@ -47,8 +47,8 @@ class ImportFailure implements Exception {
   String toString() => 'ImportFailure($kind${detail == null ? '' : ': $detail'})';
 }
 
-/// The worker takes 31 MiB at most (Cloud Run's own limit is 32).
-const maxVideoBytes = 30 * 1000 * 1000;
+/// Same limit as the import-videos bucket and the import server.
+const maxVideoBytes = 45 * 1000 * 1000;
 
 /// Turns links and videos into draft recipes. The work happens on the server
 /// and goes on when the app is closed.
@@ -67,50 +67,53 @@ abstract interface class ImportRepository {
 }
 
 class SupabaseImportRepository implements ImportRepository {
-  SupabaseImportRepository(this._client, this._workerUrl, {http.Client? httpClient}) : _http = httpClient ?? http.Client();
+  SupabaseImportRepository(this._client, this._apiUrl, {http.Client? httpClient}) : _http = httpClient ?? http.Client();
 
   final sb.SupabaseClient _client;
 
-  /// Empty until the worker is deployed.
-  final String _workerUrl;
+  /// Where import-api is deployed; empty until it is.
+  final String _apiUrl;
   final http.Client _http;
 
   @override
-  Future<String> startLink(String url, RecipeSource source, String language) => _start(
-    const {},
-    'application/json',
-    () async => utf8.encode(jsonEncode({'url': url, 'language': language})),
-    const Duration(seconds: 45),
-  );
+  Future<String> startLink(String url, RecipeSource source, String language) => _guard(() => _start({'url': url}, language));
 
+  /// Vercel takes small requests only, so the video goes through storage. The
+  /// server deletes it when the import is done.
   @override
-  Future<String> startVideo(String path, String language) => _start({'language': language}, 'video/mp4', () async {
+  Future<String> startVideo(String path, String language) => _guard(() async {
+    if (_apiUrl.isEmpty) throw const ImportFailure(ImportFailureKind.notSetUp);
     final file = File(path);
     if (await file.length() > maxVideoBytes) throw const ImportFailure(ImportFailureKind.tooLarge);
-    return file.readAsBytes();
-  }, const Duration(minutes: 5));
+    final videos = _client.storage.from('import-videos');
+    final name = '${_client.auth.currentUser!.id}/${DateTime.now().microsecondsSinceEpoch}.mp4';
+    await videos.upload(name, file, fileOptions: const sb.FileOptions(contentType: 'video/mp4'));
+    try {
+      return await _start({'video': name}, language);
+    } on ImportFailure {
+      // Refused, so the server won't clean up.
+      unawaited(videos.remove([name]).then((_) {}, onError: (_) {}));
+      rethrow;
+    }
+  });
 
-  Future<String> _start(Map<String, String> query, String type, Future<List<int>> Function() body, Duration timeout) =>
-      _guard(() async {
-        if (_workerUrl.isEmpty) throw const ImportFailure(ImportFailureKind.notSetUp);
-        final bytes = await body();
-        var session = _client.auth.currentSession;
-        if (session?.isExpired ?? false) session = (await _client.auth.refreshSession()).session;
-        final base = Uri.parse(_workerUrl);
-        final response = await _http
-            .post(
-              base.replace(path: '/imports', queryParameters: query.isEmpty ? null : query),
-              headers: {'Authorization': 'Bearer ${session?.accessToken}', 'Content-Type': type},
-              body: bytes,
-            )
-            .timeout(timeout);
-        return switch (response.statusCode) {
-          202 => (jsonDecode(response.body) as Map)['id'] as String,
-          413 => throw const ImportFailure(ImportFailureKind.tooLarge),
-          429 => throw const ImportFailure(ImportFailureKind.tooMany),
-          _ => throw ImportFailure(ImportFailureKind.unknown, '${response.statusCode}'),
-        };
-      });
+  Future<String> _start(Map<String, String> what, String language) async {
+    if (_apiUrl.isEmpty) throw const ImportFailure(ImportFailureKind.notSetUp);
+    var session = _client.auth.currentSession;
+    if (session?.isExpired ?? false) session = (await _client.auth.refreshSession()).session;
+    final response = await _http
+        .post(
+          Uri.parse(_apiUrl).replace(path: '/api/imports'),
+          headers: {'Authorization': 'Bearer ${session?.accessToken}', 'Content-Type': 'application/json'},
+          body: jsonEncode({...what, 'language': language}),
+        )
+        .timeout(const Duration(seconds: 45));
+    return switch (response.statusCode) {
+      202 => (jsonDecode(response.body) as Map)['id'] as String,
+      429 => throw const ImportFailure(ImportFailureKind.tooMany),
+      _ => throw ImportFailure(ImportFailureKind.unknown, '${response.statusCode}'),
+    };
+  }
 
   @override
   Future<List<ImportJob>> fetchOpen() => _guard(() async {
@@ -137,6 +140,8 @@ class SupabaseImportRepository implements ImportRepository {
       throw ImportFailure(ImportFailureKind.unknown, e.message);
     } on sb.AuthException catch (e) {
       throw ImportFailure(ImportFailureKind.unknown, e.message);
+    } on sb.StorageException catch (e) {
+      throw ImportFailure(ImportFailureKind.unknown, e.message);
     } on Exception catch (e) {
       // Socket errors, timeouts and the like.
       throw ImportFailure(ImportFailureKind.network, '$e');
@@ -144,7 +149,7 @@ class SupabaseImportRepository implements ImportRepository {
   }
 }
 
-/// An import that hasn't moved for this long lost its worker.
+/// An import that hasn't moved for this long lost its server.
 const _staleAfter = Duration(minutes: 15);
 
 /// Reads a `recipe_imports` row.

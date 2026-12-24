@@ -1,0 +1,8 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "npm run check",
+  "outputDirectory": "public",
+  "regions": ["fra1"],
+  "functions": { "api/imports.ts": { "maxDuration": 300 } }
+}

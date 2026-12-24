@@ -65,14 +65,14 @@ jobs:
           SUPABASE_URL: ${{ vars.SUPABASE_URL || 'https://xvldxzbefmssctdxzioy.supabase.co' }}
           SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY || 'sb_publishable_O1TRwX7X1bscIV-AwZdjbQ_ypeCABst' }}
           GOOGLE_WEB_CLIENT_ID: ${{ vars.GOOGLE_WEB_CLIENT_ID || '944817863689-23anpbeltpd078rpt7ou35o2ulnu3t8t.apps.googleusercontent.com' }}
-          # Set after deploying the worker (worker/README.md).
-          IMPORT_WORKER_URL: ${{ vars.IMPORT_WORKER_URL }}
+          # Set after deploying import-api (see its README).
+          IMPORT_API_URL: ${{ vars.IMPORT_API_URL }}
         run: |
           flutter build apk --release --build-number=${{ github.run_number }} \
             --dart-define=SUPABASE_URL="$SUPABASE_URL" \
             --dart-define=SUPABASE_PUBLISHABLE_KEY="$SUPABASE_PUBLISHABLE_KEY" \
             --dart-define=GOOGLE_WEB_CLIENT_ID="$GOOGLE_WEB_CLIENT_ID" \
-            --dart-define=IMPORT_WORKER_URL="$IMPORT_WORKER_URL"
+            --dart-define=IMPORT_API_URL="$IMPORT_API_URL"
 
       - name: Publish to a GitHub pre-release
         env:

@@ -1520,7 +1520,7 @@ abstract class AppLocalizations {
   /// No description provided for @importErrTooLarge.
   ///
   /// In en, this message translates to:
-  /// **'That video is over 30 MB. Trim it and try again.'**
+  /// **'That video is over 45 MB. Trim it and try again.'**
   String get importErrTooLarge;
 
   /// No description provided for @importErrNotSetUp.

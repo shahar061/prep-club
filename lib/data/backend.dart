@@ -33,6 +33,6 @@ final poolRepositoryProvider = Provider<PoolRepository>((ref) {
 final importStepDelayProvider = Provider<Duration>((ref) => const Duration(milliseconds: 1500));
 
 final importRepositoryProvider = Provider<ImportRepository>((ref) {
-  if (Env.hasBackend) return SupabaseImportRepository(sb.Supabase.instance.client, Env.importWorkerUrl);
+  if (Env.hasBackend) return SupabaseImportRepository(sb.Supabase.instance.client, Env.importApiUrl);
   return DemoImportRepository(ref.watch(importStepDelayProvider));
 });

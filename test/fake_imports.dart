@@ -1,7 +1,7 @@
 import 'package:prep_club/data/import_repository.dart';
 import 'package:prep_club/data/models.dart';
 
-/// Stands in for the import worker and its table. Imports stay in "fetching"
+/// Stands in for the import server and its table. Imports stay in "fetching"
 /// until a test moves them along.
 class FakeImportServer implements ImportRepository {
   FakeImportServer([List<ImportJob> jobs = const []]) : jobs = List.of(jobs);

@@ -237,7 +237,7 @@
   "importErrNotRecipe": "לא מצאנו בו מתכון.",
   "importErrNoCredit": "נגמר הקרדיט ל-AI. טענו את OpenRouter כדי להמשיך לייבא.",
   "importErrTooMany": "הגעתם ל-30 ייבואים ביום. נסו שוב מחר.",
-  "importErrTooLarge": "הסרטון גדול מ-30MB. קצרו אותו ונסו שוב.",
+  "importErrTooLarge": "הסרטון גדול מ-45MB. קצרו אותו ונסו שוב.",
   "importErrNotSetUp": "הייבוא עדיין לא הופעל.",
   "importDismiss": "לא לשמור"
 }

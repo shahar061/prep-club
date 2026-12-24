@@ -524,7 +524,7 @@
   "importErrNotRecipe": "We couldn't find a recipe in it.",
   "importErrNoCredit": "The AI credit has run out. Top up OpenRouter to keep importing.",
   "importErrTooMany": "That's 30 imports in a day. Try again tomorrow.",
-  "importErrTooLarge": "That video is over 30 MB. Trim it and try again.",
+  "importErrTooLarge": "That video is over 45 MB. Trim it and try again.",
   "importErrNotSetUp": "Importing isn't switched on yet.",
   "importDismiss": "Don't save it"
 }

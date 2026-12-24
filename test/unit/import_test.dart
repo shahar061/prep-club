@@ -10,7 +10,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' as sb;
 
 void main() {
   group('database rows', () {
-    // What worker/recipe.py writes.
+    // What import-api/src/recipe.ts writes.
     const draft = {
       'title': 'Lemon orzo',
       'minutes': 40,
@@ -63,50 +63,85 @@ void main() {
     });
   });
 
-  group('calling the worker', () {
-    late List<http.Request> requests;
+  group('calling the server', () {
+    const userId = '00000000-0000-0000-0000-0000000000a1';
+    late List<http.BaseRequest> requests;
+    late List<Map<String, dynamic>> bodies;
     late int status;
 
-    ImportRepository repo({String url = 'https://worker.example'}) => SupabaseImportRepository(
-      sb.SupabaseClient('https://db.example', 'key'),
-      url,
-      httpClient: MockClient((r) async {
-        requests.add(r);
-        return http.Response('{"id": "import-1"}', status);
-      }),
-    );
+    /// A signed-in phone whose every request lands in [requests].
+    Future<ImportRepository> repo({String url = 'https://api.example'}) async {
+      final client = MockClient.streaming((r, body) async {
+        final bytes = await body.toBytes();
+        requests.add(r is http.Request ? r : http.Request(r.method, r.url));
+        final storage = r.url.host == 'db.example';
+        final answer = storage ? (r.method == 'DELETE' ? '[]' : '{"Key": "k", "Id": "i"}') : '{"id": "import-1"}';
+        if (!storage) bodies.add(jsonDecode(utf8.decode(bytes)) as Map<String, dynamic>);
+        return http.StreamedResponse(Stream.value(utf8.encode(answer)), storage ? 200 : status);
+      });
+      final supabase = sb.SupabaseClient('https://db.example', 'key', httpClient: client);
+      String part(Object o) => base64Url.encode(utf8.encode(jsonEncode(o))).replaceAll('=', '');
+      final token = '${part({'alg': 'HS256'})}.${part({'exp': 4102444800, 'sub': userId})}.c2ln';
+      await supabase.auth.recoverSession(
+        jsonEncode({
+          'access_token': token,
+          'refresh_token': 'r',
+          'token_type': 'bearer',
+          'expires_in': 3600,
+          'expires_at': 4102444800,
+          'user': {'id': userId, 'aud': '', 'app_metadata': {}, 'user_metadata': {}, 'created_at': '2026-12-24T00:00:00Z'},
+        }),
+      );
+      return SupabaseImportRepository(supabase, url, httpClient: client);
+    }
 
     setUp(() {
       requests = [];
+      bodies = [];
       status = 202;
     });
 
     Matcher fails(ImportFailureKind kind) => throwsA(isA<ImportFailure>().having((f) => f.kind, 'kind', kind));
 
-    test('a link goes as JSON, a video as itself', () async {
-      const link = 'https://www.instagram.com/reel/abc/';
-      expect(await repo().startLink(link, RecipeSource.reel, 'he'), 'import-1');
-      expect(requests.single.url.toString(), 'https://worker.example/imports');
-      expect(jsonDecode(requests.single.body), {'url': link, 'language': 'he'});
-
+    Future<File> video() async {
       final folder = await Directory.systemTemp.createTemp();
       addTearDown(() => folder.delete(recursive: true));
-      final video = File('${folder.path}/v.mp4')..writeAsBytesSync([1, 2, 3]);
-      await repo().startVideo(video.path, 'he');
-      expect(requests.last.url.toString(), 'https://worker.example/imports?language=he');
-      expect(requests.last.headers['content-type'], startsWith('video/mp4'));
-      expect(requests.last.bodyBytes, [1, 2, 3]);
+      return File('${folder.path}/v.mov')..writeAsBytesSync([1, 2, 3]);
+    }
+
+    test('a link goes straight to the server', () async {
+      const link = 'https://www.instagram.com/reel/abc/';
+      expect(await (await repo()).startLink(link, RecipeSource.reel, 'he'), 'import-1');
+      expect(requests.single.url.toString(), 'https://api.example/api/imports');
+      expect(requests.single.headers['Authorization'], startsWith('Bearer ey'));
+      expect(bodies.single, {'url': link, 'language': 'he'});
+    });
+
+    test('a video goes through my folder in storage', () async {
+      expect(await (await repo()).startVideo((await video()).path, 'he'), 'import-1');
+      final path = bodies.single['video'] as String;
+      expect(path, matches('^$userId/[0-9]+[.]mp4\$'));
+      expect(requests.first.url.path, '/storage/v1/object/import-videos/$path');
+      expect(requests, hasLength(2));
+    });
+
+    test('a refused video does not stay in storage', () async {
+      status = 429;
+      await expectLater((await repo()).startVideo((await video()).path, 'he'), fails(ImportFailureKind.tooMany));
+      await pumpEventQueue();
+      expect(requests.last.method, 'DELETE');
     });
 
     test('refusals are told apart', () async {
-      Future<String> start() => repo().startLink('https://vm.tiktok.com/x', RecipeSource.tiktok, 'en');
+      final phone = await repo();
+      Future<String> start() => phone.startLink('https://vm.tiktok.com/x', RecipeSource.tiktok, 'en');
       status = 429;
       await expectLater(start(), fails(ImportFailureKind.tooMany));
       status = 502;
       await expectLater(start(), fails(ImportFailureKind.unknown));
       requests.clear();
       await expectLater(
-        repo(url: '').startLink('https://vm.tiktok.com/x', RecipeSource.tiktok, 'en'),
+        (await repo(url: '')).startLink('https://vm.tiktok.com/x', RecipeSource.tiktok, 'en'),
         fails(ImportFailureKind.notSetUp),
       );
       expect(requests, isEmpty);
