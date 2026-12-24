@@ -1,27 +1,18 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'dart:async';
 
-import '../../core/theme/app_colors.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:image_picker/image_picker.dart';
+
+import '../../data/backend.dart';
+import '../../data/import_repository.dart';
 import '../../data/models.dart';
 import '../../data/recipes_repository.dart';
+import '../auth/auth_controller.dart';
 import '../kitchen/kitchen_controller.dart';
 
-enum ImportStage { idle, fetching, watching, writing, ready, failed }
+export '../../data/import_repository.dart' show ImportFailure, ImportFailureKind, ImportJob, ImportProblem, ImportStage;
 
-enum ImportError { notSupported }
-
-class ImportState {
-  const ImportState({this.stage = ImportStage.idle, this.url, this.source, this.draft, this.error});
-
-  final ImportStage stage;
-  final String? url;
-  final RecipeSource? source;
-  final Recipe? draft;
-  final ImportError? error;
-
-  bool get busy => stage == ImportStage.fetching || stage == ImportStage.watching || stage == ImportStage.writing;
-}
-
-/// Works out which app a shared link came from, or null if we can't import it.
+/// Works out which app a link came from, or null if we can't import it.
 RecipeSource? detectSource(String input) {
   final uri = Uri.tryParse(input.trim());
   if (uri == null || !uri.hasScheme || !(uri.scheme == 'http' || uri.scheme == 'https')) return null;
@@ -31,79 +22,110 @@ RecipeSource? detectSource(String input) {
   return null;
 }
 
-/// How long each simulated stage takes. Tests set this to zero.
-final importStepDelayProvider = Provider<Duration>((ref) => const Duration(milliseconds: 1100));
+/// The first link we can import in a text, since apps share a link with words
+/// around it.
+String? findLink(String text) {
+  for (final match in RegExp(r'https?://\S+', caseSensitive: false).allMatches(text)) {
+    final link = match[0]!.replaceFirst(RegExp(r'''[.,;:!?)\]}"'»]+$'''), '');
+    if (detectSource(link) != null) return link;
+  }
+  return null;
+}
 
-/// Phase 1 simulation of the reel import. Phase 4 replaces [_run] with a call
-/// to the Cloud Run worker (yt-dlp + an LLM via OpenRouter) and listens to
-/// the import row's status through Supabase Realtime.
-class ImportController extends Notifier<ImportState> {
-  int _runId = 0;
+/// How often to ask how running imports are doing.
+final importPollProvider = Provider<Duration>((ref) => const Duration(seconds: 2));
+
+/// Lets the user pick a video from their phone; null when they back out.
+final videoPickerProvider = Provider<Future<String?> Function()>(
+  (ref) =>
+      () async => (await ImagePicker().pickVideo(source: ImageSource.gallery))?.path,
+);
+
+/// My imports that still need something: running, ready to save, or failed.
+/// They live on the server, so they are still here after the app was closed.
+class ImportsController extends Notifier<List<ImportJob>> {
+  Timer? _poll;
+
+  /// Goes up whenever we change the list ourselves, so that an answer to an
+  /// older question doesn't undo it.
+  int _version = 0;
+
+  ImportRepository get _repo => ref.read(importRepositoryProvider);
 
   @override
-  ImportState build() {
-    ref.onDispose(() => _runId++);
-    return const ImportState();
+  List<ImportJob> build() {
+    ref.watch(importRepositoryProvider);
+    final userId = ref.watch(authProvider.select((s) => s.user?.id));
+    _version++;
+    ref.onDispose(() => _poll?.cancel());
+    if (userId != null) Timer.run(refresh);
+    return const [];
   }
 
-  Future<bool> start(String url) async {
-    final source = detectSource(url);
-    if (source == null) {
-      state = ImportState(stage: ImportStage.failed, url: url, error: ImportError.notSupported);
-      return false;
+  Future<void> refresh() async {
+    if (!ref.mounted) return;
+    final version = _version;
+    try {
+      final jobs = await _repo.fetchOpen();
+      if (ref.mounted && version == _version) state = jobs;
+    } on ImportFailure {
+      // Keep what we have; the next round tries again.
     }
-    final run = ++_runId;
-    final delay = ref.read(importStepDelayProvider);
-    for (final stage in [ImportStage.fetching, ImportStage.watching, ImportStage.writing]) {
-      state = ImportState(stage: stage, url: url, source: source);
-      await Future<void>.delayed(delay);
-      if (run != _runId) return false;
-    }
-    state = ImportState(stage: ImportStage.ready, url: url, source: source, draft: _sampleDraft(url, source));
-    return true;
+    if (ref.mounted) _schedule();
   }
 
-  /// Saves the draft into the pool and returns its id. Throws [PoolFailure]
-  /// and keeps the draft when it can't be saved.
-  Future<String?> save() async {
-    final draft = state.draft;
-    if (draft == null) return null;
-    final [saved] = await ref.read(poolControllerProvider).add([draft]);
+  void _schedule() {
+    _poll?.cancel();
+    if (state.any((j) => j.busy)) _poll = Timer(ref.read(importPollProvider), refresh);
+  }
+
+  /// Starts importing [link] and returns the import's id. Throws
+  /// [ImportFailure] when it can't start.
+  Future<String> startLink(String link, String language) {
+    final source = detectSource(link)!;
+    return _started(_repo.startLink(link, source, language), source, link);
+  }
+
+  Future<String> startVideo(String path, String language) =>
+      _started(_repo.startVideo(path, language), RecipeSource.manual, null);
+
+  Future<String> _started(Future<String> start, RecipeSource source, String? url) async {
+    final id = await start;
+    if (!ref.mounted) return id;
+    _version++;
+    state = [ImportJob(id: id, stage: ImportStage.fetching, source: source, url: url), ...state];
+    _schedule();
+    return id;
+  }
+
+  /// Saves a draft into the pool and returns the recipe's id. Throws
+  /// [PoolFailure] and keeps the draft when it can't be saved.
+  Future<String> save(ImportJob job) async {
+    final [saved] = await ref.read(poolControllerProvider).add([job.draft!]);
     ref.read(kitchenProvider.notifier).addXp(XpReward.importRecipe);
-    reset();
+    unawaited(dismiss(job.id));
     return saved.id;
   }
 
-  void reset() {
-    _runId++;
-    state = const ImportState();
+  /// Drops an import from the list for good.
+  Future<void> dismiss(String id) async {
+    _version++;
+    state = [
+      for (final j in state)
+        if (j.id != id) j,
+    ];
+    try {
+      await _repo.close(id);
+    } on ImportFailure {
+      // It comes back on the next start, where it can be dismissed again.
+    }
+    _version++;
+    _schedule();
   }
-
-  Recipe _sampleDraft(String url, RecipeSource source) => Recipe(
-    id: 'draft',
-    title: 'Spicy peanut noodles',
-    source: source,
-    sourceUrl: url,
-    minutes: 20,
-    portions: 4,
-    vegetarian: true,
-    isNew: true,
-    mainTag: 'Noodles',
-    color: AppColors.sun,
-    ingredients: const [
-      Ingredient(name: 'Udon noodles', quantity: 400, unit: 'g', aisle: Aisle.pantry),
-      Ingredient(name: 'Peanut butter', quantity: 3, unit: 'tbsp', aisle: Aisle.pantry),
-      Ingredient(name: 'Soy sauce', quantity: 2, unit: 'tbsp', aisle: Aisle.pantry),
-      Ingredient(name: 'Chili crisp', quantity: 1, unit: 'tbsp', aisle: Aisle.pantry, guessed: true),
-      Ingredient(name: 'Cucumber', quantity: 1, aisle: Aisle.veg),
-      Ingredient(name: 'Spring onions', quantity: 2, aisle: Aisle.veg),
-    ],
-    steps: const [
-      'Cook the noodles, then rinse under cold water.',
-      'Whisk peanut butter, soy sauce, chili crisp and a splash of hot water.',
-      'Toss the noodles in the sauce and top with cucumber and spring onions.',
-    ],
-  );
 }
 
-final importProvider = NotifierProvider<ImportController, ImportState>(ImportController.new);
+final importsProvider = NotifierProvider<ImportsController, List<ImportJob>>(ImportsController.new);
+
+final importByIdProvider = Provider.family<ImportJob?, String>(
+  (ref, id) => ref.watch(importsProvider).where((j) => j.id == id).firstOrNull,
+);

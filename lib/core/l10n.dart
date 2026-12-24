@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 
 import '../data/auth_repository.dart';
 import '../data/household_repository.dart';
+import '../data/import_repository.dart';
 import '../data/models.dart';
 import '../data/pool_repository.dart';
 import '../features/kitchen/kitchen_controller.dart';
@@ -15,18 +16,29 @@ extension L10nX on BuildContext {
 
 /// Display helpers that need translations.
 extension LabelsX on AppLocalizations {
-  /// User-facing text for a failed sign-in, kitchen or pool action.
+  /// User-facing text for a failed sign-in, kitchen, pool or import action.
   String error(Object e) => switch (e) {
     AuthFailure(kind: AuthFailureKind.invalidEmail) => errInvalidEmail,
     AuthFailure(kind: AuthFailureKind.wrongCode) => errWrongCode,
     AuthFailure(kind: AuthFailureKind.tooManyRequests) => errTooMany,
     AuthFailure(kind: AuthFailureKind.network) ||
     HouseholdFailure(kind: HouseholdFailureKind.network) ||
-    PoolFailure(kind: PoolFailureKind.network) => errNetwork,
+    PoolFailure(kind: PoolFailureKind.network) ||
+    ImportFailure(kind: ImportFailureKind.network) => errNetwork,
     HouseholdFailure(kind: HouseholdFailureKind.invalidCode) => errInvalidCode,
     HouseholdFailure(kind: HouseholdFailureKind.kitchenFull) => errKitchenFull,
     HouseholdFailure(kind: HouseholdFailureKind.tooManyAttempts) => errTooManyCodes,
+    ImportFailure(kind: ImportFailureKind.tooMany) => importErrTooMany,
+    ImportFailure(kind: ImportFailureKind.tooLarge) => importErrTooLarge,
+    ImportFailure(kind: ImportFailureKind.notSetUp) => importErrNotSetUp,
     _ => errUnknown,
+  };
+
+  String importProblem(ImportProblem p) => switch (p) {
+    ImportProblem.unavailable => importErrUnavailable,
+    ImportProblem.notRecipe => importErrNotRecipe,
+    ImportProblem.noCredit => importErrNoCredit,
+    ImportProblem.unknown => errUnknown,
   };
 
   String source(RecipeSource s) => switch (s) {

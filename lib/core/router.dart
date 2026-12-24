@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../data/share_inbox.dart';
 import '../features/auth/auth_controller.dart';
 import '../features/auth/login_screen.dart';
 import '../features/household/household_controller.dart';
@@ -21,12 +22,17 @@ abstract final class Routes {
   static const login = '/login';
   static const loading = '/loading';
   static const setup = '/setup';
+
+  /// Screens before you are in the app.
+  static const gates = {login, loading, setup};
+
   static const pool = '/pool';
   static const plan = '/plan';
   static const list = '/list';
   static const kitchen = '/kitchen';
   static const week = '/week';
   static const import = '/import';
+  static String importJob(String id) => '/import?job=$id';
   static const settings = '/settings';
   static String recipe(String id) => '/recipe/$id';
 }
@@ -54,7 +60,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       target = Routes.setup;
     } else {
       // In the app: anywhere except the gate screens.
-      return const {Routes.login, Routes.loading, Routes.setup}.contains(location) ? Routes.pool : null;
+      return Routes.gates.contains(location) ? Routes.pool : null;
     }
     return location == target ? null : target;
   }
@@ -93,8 +99,14 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: Routes.import,
         parentNavigatorKey: _rootKey,
-        pageBuilder: (_, state) =>
-            MaterialPage(fullscreenDialog: true, child: ImportScreen(initialUrl: state.uri.queryParameters['url'])),
+        pageBuilder: (_, state) => MaterialPage(
+          key: state.pageKey,
+          fullscreenDialog: true,
+          child: ImportScreen(
+            jobId: state.uri.queryParameters['job'],
+            shared: state.extra is SharedItem ? state.extra! as SharedItem : null,
+          ),
+        ),
       ),
       GoRoute(path: Routes.week, parentNavigatorKey: _rootKey, builder: (_, _) => const WeekScreen()),
       GoRoute(path: Routes.settings, parentNavigatorKey: _rootKey, builder: (_, _) => const SettingsScreen()),

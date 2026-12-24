@@ -183,13 +183,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get importCooking => 'Cooking up your recipe…';
 
   @override
-  String get importStepFetch => 'Grabbed the video and caption';
+  String get importStepFetch => 'Getting the video and caption';
 
   @override
-  String get importStepWatch => 'Watched and listened';
-
-  @override
-  String get importStepWrite => 'Writing ingredients and steps';
+  String get importStepWatch => 'Watching, listening and writing it down';
 
   @override
   String get importDraft => 'Draft';
@@ -201,7 +198,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String importGuessNote(String name) {
-    return 'The amount of $name wasn\'t said. We guessed: you can fix it on the recipe.';
+    return 'The amount of $name wasn\'t said, so this is our guess.';
   }
 
   @override
@@ -214,13 +211,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get importCloseHint =>
-      'You can close the app. We\'ll ping you when it\'s ready.';
+      'You can close this. The recipe will be waiting on the pool screen.';
 
   @override
   String get importNotSupported => 'That link isn\'t from Instagram or TikTok.';
 
   @override
-  String get importTip => 'Soon: tap Share on any reel and pick Prep Club.';
+  String get importTip =>
+      'Quicker: tap Share on a reel or TikTok and pick Prep Club.';
 
   @override
   String get importSaved => 'Saved to the pool!';
@@ -800,4 +798,41 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get undo => 'Undo';
+
+  @override
+  String get importPickVideo => 'Use a video from my phone';
+
+  @override
+  String get importRunning => 'Cooking up a recipe…';
+
+  @override
+  String get importReady => 'Ready to save';
+
+  @override
+  String get importFailedTitle => 'That one didn\'t work';
+
+  @override
+  String get importErrUnavailable =>
+      'We couldn\'t open this post. It may be private, or the site turned us away. Save the video to your phone and add it from there.';
+
+  @override
+  String get importErrNotRecipe => 'We couldn\'t find a recipe in it.';
+
+  @override
+  String get importErrNoCredit =>
+      'The AI credit has run out. Top up OpenRouter to keep importing.';
+
+  @override
+  String get importErrTooMany =>
+      'That\'s 30 imports in a day. Try again tomorrow.';
+
+  @override
+  String get importErrTooLarge =>
+      'That video is over 30 MB. Trim it and try again.';
+
+  @override
+  String get importErrNotSetUp => 'Importing isn\'t switched on yet.';
+
+  @override
+  String get importDismiss => 'Don\'t save it';
 }

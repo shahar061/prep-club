@@ -5,6 +5,7 @@ import '../core/env.dart';
 import '../features/settings/settings_controller.dart';
 import 'auth_repository.dart';
 import 'household_repository.dart';
+import 'import_repository.dart';
 import 'pool_repository.dart';
 
 /// Starts Supabase when the build has its keys. Call once before runApp.
@@ -26,4 +27,12 @@ final householdRepositoryProvider = Provider<HouseholdRepository>((ref) {
 final poolRepositoryProvider = Provider<PoolRepository>((ref) {
   if (Env.hasBackend) return SupabasePoolRepository(sb.Supabase.instance.client);
   return DemoPoolRepository();
+});
+
+/// How long each step of a demo import takes. Tests make it shorter.
+final importStepDelayProvider = Provider<Duration>((ref) => const Duration(milliseconds: 1500));
+
+final importRepositoryProvider = Provider<ImportRepository>((ref) {
+  if (Env.hasBackend) return SupabaseImportRepository(sb.Supabase.instance.client, Env.importWorkerUrl);
+  return DemoImportRepository(ref.watch(importStepDelayProvider));
 });

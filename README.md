@@ -14,8 +14,8 @@ Design canvas: https://claude.ai/artifact/P8cL4sHJyktrzmdeXdfuSX
 |---|---|---|
 | 1 | App shell: theme, English/Hebrew + RTL, navigation, every screen on sample data | Done |
 | 2 | Supabase: sign-in (email code, Google; Apple with iOS), shared kitchen, invite codes | Done |
-| 3 | Recipe pool stored in Supabase, live sync between both phones | In review |
-| 4 | Import: share sheet → Cloud Run worker (yt-dlp) → LLM via OpenRouter → recipe | |
+| 3 | Recipe pool stored in Supabase, live sync between both phones | Done |
+| 4 | Import: share sheet → Cloud Run worker (yt-dlp) → LLM via OpenRouter → recipe | In review |
 | 5 | Real swipe matching, weekly menu, shopping list synced while shopping | |
 | 6 | XP, Saturday streak with free skips, badges, push (max 3 a week) | |
 | 7 | TestFlight and Google Play internal testing | |
@@ -27,12 +27,13 @@ flutter pub get
 flutter run
 ```
 
-Sign-in, the shared kitchen and the recipe pool use Supabase: follow [docs/supabase-setup.md](docs/supabase-setup.md), then run with `flutter run --dart-define-from-file=env.json`. Without those keys the app runs in demo mode, with sign-in and the kitchen kept on the phone and a sample pool that resets on restart (the demo email code is `123456`). The menu, partner swipes and XP are still sample data (`lib/data/sample_data.dart`) until later phases. Importing a link simulates the pipeline and adds a sample recipe.
+Sign-in, the shared kitchen and the recipe pool use Supabase: follow [docs/supabase-setup.md](docs/supabase-setup.md), then run with `flutter run --dart-define-from-file=env.json`. Without those keys the app runs in demo mode, with sign-in and the kitchen kept on the phone and a sample pool that resets on restart (the demo email code is `123456`). The menu, partner swipes and XP are still sample data (`lib/data/sample_data.dart`) until later phases. In demo mode, importing a link always gives the same sample recipe; for real imports, deploy the [import worker](worker/README.md).
 
 ```sh
 flutter analyze
 flutter test test/unit test/widget
 scripts/test_db.sh   # database rules, needs a local Postgres
+(cd worker && python -m pytest)   # import worker, see worker/README.md
 ```
 
 ## Test builds on your phone
@@ -60,6 +61,7 @@ lib/
   data/                      Models and Riverpod notifiers (pool, menu, swipes, shopping list)
   features/<screen>/         One folder per screen, plus its controller where it has one
   l10n/app_en.arb, app_he.arb  Strings (generated code in l10n/gen)
+worker/                      Import worker: reel or TikTok in, draft recipe out
 assets/google_fonts/         Bundled fonts (Bricolage Grotesque, DM Sans, Rubik), SIL OFL 1.1
 ```
 

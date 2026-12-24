@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:prep_club/app.dart';
 import 'package:prep_club/core/theme/app_theme.dart';
+import 'package:prep_club/data/backend.dart';
 import 'package:prep_club/features/import/import_controller.dart';
 import 'package:prep_club/features/settings/settings_controller.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -39,7 +40,8 @@ Future<void> pumpApp(
     ProviderScope(
       overrides: [
         sharedPrefsProvider.overrideWithValue(prefs),
-        importStepDelayProvider.overrideWithValue(const Duration(milliseconds: 10)),
+        importStepDelayProvider.overrideWithValue(Duration.zero),
+        importPollProvider.overrideWithValue(const Duration(milliseconds: 10)),
         ...overrides,
       ],
       child: const PrepClubApp(),

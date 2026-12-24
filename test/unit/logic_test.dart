@@ -23,6 +23,16 @@ void main() {
     expect(detectSource('https://evilinstagram.com/reel'), isNull);
   });
 
+  test('findLink picks the link out of what apps share', () {
+    expect(
+      findLink("Check out Dana's video! #orzo https://vm.tiktok.com/ZMabc/. Get the app: https://example.com"),
+      'https://vm.tiktok.com/ZMabc/',
+    );
+    expect(findLink('https://www.instagram.com/reel/abc/?igsh=MWQ=='), 'https://www.instagram.com/reel/abc/?igsh=MWQ==');
+    expect(findLink('https://youtube.com/shorts/1'), isNull);
+    expect(findLink('dinner?'), isNull);
+  });
+
   test('kitchen levels', () {
     expect(KitchenLevel.forXp(0).number, 1);
     expect(KitchenLevel.forXp(340).number, 4);
