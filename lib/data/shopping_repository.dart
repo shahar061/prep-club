@@ -63,7 +63,7 @@ String formatQuantity(double? q, String unit) {
 }
 
 final shoppingListProvider = Provider<List<ShoppingItem>>(
-  (ref) => buildShoppingList(ref.watch(menuProvider), ref.watch(recipesProvider)),
+  (ref) => buildShoppingList(ref.watch(currentMenuProvider), ref.watch(recipesProvider)),
 );
 
 /// Which items are in the cart (by [ShoppingItem.key]).

@@ -8,6 +8,7 @@ import '../../core/router.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/chunky.dart';
+import '../../data/recipes_repository.dart';
 import '../kitchen/kitchen_controller.dart';
 import 'import_controller.dart';
 
@@ -23,6 +24,8 @@ class ImportScreen extends ConsumerStatefulWidget {
 
 class _ImportScreenState extends ConsumerState<ImportScreen> {
   late final _controller = TextEditingController(text: widget.initialUrl);
+
+  bool _saving = false;
 
   @override
   void initState() {
@@ -48,11 +51,20 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
     ref.read(importProvider.notifier).start(_controller.text);
   }
 
-  void _save() {
+  Future<void> _save() async {
     final l = context.l10n;
-    final id = ref.read(importProvider.notifier).save();
-    if (id == null) return;
     final messenger = ScaffoldMessenger.of(context);
+    setState(() => _saving = true);
+    final String? id;
+    try {
+      id = await ref.read(importProvider.notifier).save();
+    } on PoolFailure catch (e) {
+      messenger.showSnackBar(SnackBar(content: Text(l.error(e))));
+      return;
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+    if (id == null || !mounted) return;
     final router = GoRouter.of(context);
     router.pop();
     router.push(Routes.recipe(id));
@@ -152,8 +164,8 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
                         )
                       : _DraftCard(
                           key: const ValueKey('draft'),
-                          onSave: _save,
-                          onAnother: () => ref.read(importProvider.notifier).reset(),
+                          onSave: _saving ? null : _save,
+                          onAnother: _saving ? null : () => ref.read(importProvider.notifier).reset(),
                         ),
                 ),
               ],
@@ -213,8 +225,9 @@ class _StepLine extends StatelessWidget {
 class _DraftCard extends ConsumerWidget {
   const _DraftCard({super.key, required this.onSave, required this.onAnother});
 
-  final VoidCallback onSave;
-  final VoidCallback onAnother;
+  /// Null while the draft is being saved.
+  final VoidCallback? onSave;
+  final VoidCallback? onAnother;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

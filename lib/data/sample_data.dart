@@ -1,8 +1,7 @@
 import '../core/theme/app_colors.dart';
 import 'models.dart';
 
-/// Sample recipes so every screen has something to show before the backend
-/// lands (Phase 2/3). These match the dishes on the design canvas.
+/// The demo mode pool, and the source of [starterRecipes]. These match the dishes on the design canvas.
 final sampleRecipes = <Recipe>[
   const Recipe(
     id: 'gochujang-chicken',
@@ -157,6 +156,26 @@ final sampleRecipes = <Recipe>[
       'Stir through the spinach and serve with rice.',
     ],
   ),
+];
+
+/// Offered to a kitchen with an empty pool: the sample dishes without their
+/// made-up links and history.
+final starterRecipes = <Recipe>[
+  for (final r in sampleRecipes)
+    Recipe(
+      id: r.id,
+      title: r.title,
+      source: RecipeSource.manual,
+      minutes: r.minutes,
+      portions: r.portions,
+      ingredients: r.ingredients,
+      steps: r.steps,
+      color: r.color,
+      difficulty: r.difficulty,
+      vegetarian: r.vegetarian,
+      freezes: r.freezes,
+      mainTag: r.mainTag,
+    ),
 ];
 
 /// Which sample recipes the partner already swiped yes on.

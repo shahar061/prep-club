@@ -10,6 +10,7 @@ import '../../core/widgets/chunky.dart';
 import '../../data/models.dart';
 import '../../data/plan_repository.dart';
 import '../../data/recipes_repository.dart';
+import '../../data/sample_data.dart';
 import '../kitchen/kitchen_controller.dart';
 import '../settings/settings_controller.dart';
 
@@ -22,6 +23,7 @@ class PoolScreen extends ConsumerWidget {
     final locale = Localizations.localeOf(context);
     final settings = ref.watch(settingsProvider);
     final streak = ref.watch(kitchenProvider.select((k) => k.streakWeeks));
+    final pool = ref.watch(poolProvider);
     final total = ref.watch(recipesProvider).length;
     final recipes = ref.watch(filteredRecipesProvider);
     final query = ref.watch(poolQueryProvider);
@@ -123,7 +125,11 @@ class PoolScreen extends ConsumerWidget {
             ),
           ),
           const SliverToBoxAdapter(child: SizedBox(height: 14)),
-          if (recipes.isEmpty)
+          if (!pool.hasValue)
+            SliverToBoxAdapter(child: _PoolNotLoaded(error: pool.error))
+          else if (total == 0)
+            const SliverToBoxAdapter(child: _NewPool())
+          else if (recipes.isEmpty)
             SliverToBoxAdapter(child: _EmptyPool(onAdd: () => context.push(Routes.import)))
           else
             SliverPadding(
@@ -152,7 +158,7 @@ class _MenuCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
     final locale = Localizations.localeOf(context);
-    final count = ref.watch(menuProvider).length;
+    final count = ref.watch(currentMenuProvider).length;
     final target = ref.watch(settingsProvider.select((s) => s.dishesPerWeek));
 
     return ChunkyCard(
@@ -239,6 +245,94 @@ class RecipeCard extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// Shown until the pool has been read once: a spinner, or what went wrong.
+class _PoolNotLoaded extends ConsumerWidget {
+  const _PoolNotLoaded({required this.error});
+
+  final Object? error;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
+    final error = this.error;
+    if (error == null) {
+      return const Padding(
+        padding: EdgeInsets.symmetric(vertical: 48),
+        child: Center(child: CircularProgressIndicator(color: AppColors.tomato)),
+      );
+    }
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 24, 20, 24),
+      child: ChunkyCard(
+        color: AppColors.white,
+        child: Column(
+          children: [
+            const Icon(Icons.cloud_off_rounded, size: 40, color: AppColors.ink),
+            const SizedBox(height: 8),
+            Text(l.error(error), textAlign: TextAlign.center, style: Theme.of(context).textTheme.titleMedium),
+            const SizedBox(height: 14),
+            ChunkyButton(label: l.retry, onPressed: () => ref.invalidate(kitchenPoolProvider), height: 52),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// A kitchen with no recipes at all: add the first one, or take the starters.
+class _NewPool extends ConsumerStatefulWidget {
+  const _NewPool();
+
+  @override
+  ConsumerState<_NewPool> createState() => _NewPoolState();
+}
+
+class _NewPoolState extends ConsumerState<_NewPool> {
+  bool _adding = false;
+
+  Future<void> _addStarters() async {
+    final l = context.l10n;
+    final messenger = ScaffoldMessenger.of(context);
+    setState(() => _adding = true);
+    try {
+      await ref.read(poolControllerProvider).add(starterRecipes);
+    } on PoolFailure catch (e) {
+      messenger.showSnackBar(SnackBar(content: Text(l.error(e))));
+    } finally {
+      if (mounted) setState(() => _adding = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final text = Theme.of(context).textTheme;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 24, 20, 24),
+      child: ChunkyCard(
+        color: AppColors.white,
+        child: Column(
+          children: [
+            const Icon(Icons.menu_book_rounded, size: 40, color: AppColors.ink),
+            const SizedBox(height: 8),
+            Text(l.newPoolTitle, textAlign: TextAlign.center, style: text.titleLarge),
+            const SizedBox(height: 4),
+            Text(l.newPoolBody, textAlign: TextAlign.center, style: text.bodySmall),
+            const SizedBox(height: 14),
+            ChunkyButton(label: l.addFromLink, icon: Icons.add_rounded, onPressed: () => context.push(Routes.import), height: 52),
+            const SizedBox(height: 6),
+            TextButton(
+              onPressed: _adding ? null : _addStarters,
+              style: TextButton.styleFrom(foregroundColor: AppColors.ink, minimumSize: const Size.fromHeight(48)),
+              child: Text(l.addStarters(starterRecipes.length)),
+            ),
+          ],
+        ),
       ),
     );
   }

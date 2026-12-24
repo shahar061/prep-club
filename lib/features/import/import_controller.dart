@@ -63,14 +63,15 @@ class ImportController extends Notifier<ImportState> {
     return true;
   }
 
-  /// Saves the draft into the pool and returns its id.
-  String? save() {
+  /// Saves the draft into the pool and returns its id. Throws [PoolFailure]
+  /// and keeps the draft when it can't be saved.
+  Future<String?> save() async {
     final draft = state.draft;
     if (draft == null) return null;
-    ref.read(recipesProvider.notifier).add(draft);
+    final [saved] = await ref.read(poolControllerProvider).add([draft]);
     ref.read(kitchenProvider.notifier).addXp(XpReward.importRecipe);
     reset();
-    return draft.id;
+    return saved.id;
   }
 
   void reset() {
@@ -79,7 +80,7 @@ class ImportController extends Notifier<ImportState> {
   }
 
   Recipe _sampleDraft(String url, RecipeSource source) => Recipe(
-    id: 'import-${DateTime.now().microsecondsSinceEpoch}',
+    id: 'draft',
     title: 'Spicy peanut noodles',
     source: source,
     sourceUrl: url,

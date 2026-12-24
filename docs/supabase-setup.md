@@ -1,11 +1,13 @@
-# Supabase setup (Phase 2)
+# Supabase setup
 
-Everything here fits Supabase's free plan. Takes about 10 minutes. Until it's done the app runs in demo mode: sign-in and the kitchen stay on the phone (demo email code: `123456`).
+Everything here fits Supabase's free plan. Takes about 10 minutes. Until it's done the app runs in demo mode: sign-in, the kitchen and the recipe pool stay on the phone (demo email code: `123456`).
 
 ## 1. Create the project
 
 1. Sign in at [supabase.com](https://supabase.com/dashboard) and click **New project**. Pick the free plan and a region near you (Frankfurt is closest to Israel).
-2. Open **SQL Editor**, paste all of [`supabase/migrations/20261221000000_kitchens.sql`](../supabase/migrations/20261221000000_kitchens.sql) and click **Run**.
+2. Run every file in [`supabase/migrations`](../supabase/migrations), oldest first. With the Supabase CLI: `supabase link`, then `supabase db push`, which only runs the ones the project doesn't have yet. Without it: open **SQL Editor**, paste a file and click **Run**, one at a time.
+
+   A later phase can add a file here. Run it before installing that phase's build, or the app can't load what it needs.
 
 ## 2. Turn on the email code
 
@@ -42,4 +44,4 @@ Sign in with Apple comes with the iOS release.
 
 ## Testing the database locally
 
-`scripts/test_db.sh` applies the migrations to a throwaway Postgres database (with a stub of Supabase's `auth` schema) and checks the row-level security and kitchen functions. CI runs it on every pull request.
+`scripts/test_db.sh` applies the migrations to a throwaway Postgres database (with a stub of Supabase's `auth` schema) and checks the row-level security, kitchen functions and recipe pool. CI runs it on every pull request.

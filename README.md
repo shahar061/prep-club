@@ -13,8 +13,8 @@ Design canvas: https://claude.ai/artifact/P8cL4sHJyktrzmdeXdfuSX
 | Phase | What lands | Status |
 |---|---|---|
 | 1 | App shell: theme, English/Hebrew + RTL, navigation, every screen on sample data | Done |
-| 2 | Supabase: sign-in (email code, Google; Apple with iOS), shared kitchen, invite codes | In review |
-| 3 | Recipe pool stored in Supabase, live sync between both phones | |
+| 2 | Supabase: sign-in (email code, Google; Apple with iOS), shared kitchen, invite codes | Done |
+| 3 | Recipe pool stored in Supabase, live sync between both phones | In review |
 | 4 | Import: share sheet → Cloud Run worker (yt-dlp) → LLM via OpenRouter → recipe | |
 | 5 | Real swipe matching, weekly menu, shopping list synced while shopping | |
 | 6 | XP, Saturday streak with free skips, badges, push (max 3 a week) | |
@@ -27,7 +27,7 @@ flutter pub get
 flutter run
 ```
 
-Sign-in and the shared kitchen use Supabase: follow [docs/supabase-setup.md](docs/supabase-setup.md), then run with `flutter run --dart-define-from-file=env.json`. Without those keys the app runs in demo mode, with sign-in and the kitchen kept on the phone (the demo email code is `123456`). The pool, menu, partner swipes and XP are still sample data (`lib/data/sample_data.dart`) until later phases. Importing a link simulates the pipeline and adds a sample recipe.
+Sign-in, the shared kitchen and the recipe pool use Supabase: follow [docs/supabase-setup.md](docs/supabase-setup.md), then run with `flutter run --dart-define-from-file=env.json`. Without those keys the app runs in demo mode, with sign-in and the kitchen kept on the phone and a sample pool that resets on restart (the demo email code is `123456`). The menu, partner swipes and XP are still sample data (`lib/data/sample_data.dart`) until later phases. Importing a link simulates the pipeline and adds a sample recipe.
 
 ```sh
 flutter analyze
@@ -63,4 +63,4 @@ lib/
 assets/google_fonts/         Bundled fonts (Bricolage Grotesque, DM Sans, Rubik), SIL OFL 1.1
 ```
 
-State lives in Riverpod notifiers. Later phases swap the in-memory bodies for Supabase calls without changing the screens.
+State lives in Riverpod notifiers. The pool, kitchen and sign-in talk to Supabase through the repositories in `lib/data`; later phases swap the remaining in-memory bodies for Supabase calls without changing the screens.
