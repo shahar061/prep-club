@@ -63,3 +63,6 @@ key.properties
 google-services.json
 GoogleService-Info.plist
 *service-account*.json
+
+# Supabase CLI state from `supabase link`
+supabase/.temp/
