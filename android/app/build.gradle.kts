@@ -1,7 +1,14 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
+}
+
+val keyProperties = Properties().apply {
+    val file = rootProject.file("key.properties")
+    if (file.exists()) file.inputStream().use { load(it) }
 }
 
 android {
@@ -29,15 +36,16 @@ android {
     }
 
     signingConfigs {
-        // One shared, non-secret debug key (password "android", like every
-        // Android debug key), the same one the Budapest trip app uses, so a
-        // laptop and the cloud build sign identically and test APKs install
-        // over each other. A real upload key replaces this for the Play Store.
+        // Test builds are signed with a private key that stays out of the repository
+        // (key.properties, see the README), so new versions install over old ones.
+        // Without it, Gradle uses this machine's own debug key.
         getByName("debug") {
-            storeFile = file("shared-debug.keystore")
-            storePassword = "android"
-            keyAlias = "androiddebugkey"
-            keyPassword = "android"
+            if (keyProperties.isNotEmpty()) {
+                storeFile = rootProject.file(keyProperties.getProperty("storeFile"))
+                storePassword = keyProperties.getProperty("storePassword")
+                keyAlias = keyProperties.getProperty("keyAlias")
+                keyPassword = keyProperties.getProperty("keyPassword")
+            }
         }
     }
 

@@ -38,7 +38,7 @@ flutter test test/unit test/widget
 
 Same setup as the Budapest trip app: no Mac needed.
 
-- **Android**: every push to `main` and every PR builds an APK and attaches it to a GitHub pre-release (`android-latest`, or `android-pr-<number>`). Open the release on your phone, tap the `.apk`, install. Builds are signed with the shared, non-secret debug key in `android/app/shared-debug.keystore`, so new versions install over old ones.
+- **Android**: every push to `main` and every PR builds an APK and attaches it to a GitHub pre-release (`android-latest`, or `android-pr-<number>`). Open the release on your phone, tap the `.apk`, install. Builds are signed with a private key from the repository secrets `ANDROID_KEYSTORE_BASE64` and `ANDROID_KEYSTORE_PASSWORD` (key alias `testbuilds`), so new versions install over old ones. To sign the same way on a Mac, put the keystore and a `key.properties` (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`) in `android/`; both are ignored by Git.
 - **iOS** (on hold): the "iOS TestFlight" workflow archives the app on a macOS runner and uploads it to TestFlight. For now it only runs when started by hand from the Actions tab; after the setup below, add the `push` trigger back to run it on every push to `main`.
 
 One-time iOS setup (Apple Developer team `25SDULH784`, same as budapest-trip):
