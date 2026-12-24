@@ -26,6 +26,24 @@ class _RecipeScreenState extends ConsumerState<RecipeScreen> {
   int? _portions;
   bool _showSteps = false;
 
+  Future<void> _try(Future<void> Function() change) => _tryChange(ScaffoldMessenger.of(context), context.l10n, change);
+
+  void _remove(Recipe recipe) {
+    final l = context.l10n;
+    final messenger = ScaffoldMessenger.of(context);
+    final pool = ref.read(poolControllerProvider);
+    context.pop();
+    _tryChange(messenger, l, () async {
+      await pool.remove(recipe.id);
+      messenger.showSnackBar(
+        SnackBar(
+          content: Text(l.recipeRemoved(recipe.title)),
+          action: SnackBarAction(label: l.undo, onPressed: () => _tryChange(messenger, l, () => pool.restore(recipe.id))),
+        ),
+      );
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
@@ -80,24 +98,34 @@ class _RecipeScreenState extends ConsumerState<RecipeScreen> {
                             size: 46,
                             onPressed: () => context.pop(),
                           ),
-                          const Spacer(),
-                          if (recipe.sourceUrl != null)
-                            ChunkyCard(
-                              color: AppColors.cream,
-                              radius: AppShape.pill,
-                              shadow: 3,
-                              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                              onTap: () => launchUrl(Uri.parse(recipe.sourceUrl!), mode: LaunchMode.externalApplication),
-                              semanticLabel: l.watchVideo,
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  const Icon(Icons.play_circle_outline_rounded, size: 20, color: AppColors.ink),
-                                  const SizedBox(width: 6),
-                                  Text(l.watchVideo, style: text.labelMedium),
-                                ],
-                              ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Align(
+                              alignment: AlignmentDirectional.centerEnd,
+                              child: recipe.sourceUrl == null ? null : _WatchVideoButton(url: recipe.sourceUrl!),
                             ),
+                          ),
+                          const SizedBox(width: 8),
+                          ChunkyIconButton(
+                            icon: recipe.loved ? Icons.favorite_rounded : Icons.favorite_border_rounded,
+                            tooltip: recipe.loved ? l.unloveRecipe : l.loveRecipe,
+                            color: recipe.loved ? AppColors.pink : AppColors.cream,
+                            size: 46,
+                            onPressed: () => _try(() => ref.read(poolControllerProvider).setLoved(recipe.id, !recipe.loved)),
+                          ),
+                          const SizedBox(width: 2),
+                          PopupMenuButton<VoidCallback>(
+                            icon: const Icon(Icons.more_vert_rounded, color: AppColors.ink),
+                            tooltip: l.moreActions,
+                            onSelected: (action) => action(),
+                            itemBuilder: (_) => [
+                              PopupMenuItem(
+                                value: () => _try(() => ref.read(poolControllerProvider).markCooked(recipe.id)),
+                                child: Text(l.markCooked),
+                              ),
+                              PopupMenuItem(value: () => _remove(recipe), child: Text(l.removeFromPool)),
+                            ],
+                          ),
                         ],
                       ),
                       const SizedBox(height: 40),
@@ -166,6 +194,49 @@ class _RecipeScreenState extends ConsumerState<RecipeScreen> {
                   onPressed: () => ref.read(menuProvider.notifier).add(recipe.id, portions),
                 ),
         ),
+      ),
+    );
+  }
+}
+
+/// Runs a pool change and says so when it couldn't be saved.
+Future<void> _tryChange(ScaffoldMessengerState messenger, AppLocalizations l, Future<void> Function() change) async {
+  try {
+    await change();
+  } on PoolFailure catch (e) {
+    messenger.showSnackBar(SnackBar(content: Text(l.error(e))));
+  }
+}
+
+class _WatchVideoButton extends StatelessWidget {
+  const _WatchVideoButton({required this.url});
+
+  final String url;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    return ChunkyCard(
+      color: AppColors.cream,
+      radius: AppShape.pill,
+      shadow: 3,
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+      onTap: () => launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication),
+      semanticLabel: l.watchVideo,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Icon(Icons.play_circle_outline_rounded, size: 20, color: AppColors.ink),
+          const SizedBox(width: 6),
+          Flexible(
+            child: Text(
+              l.watchVideo,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: Theme.of(context).textTheme.labelMedium,
+            ),
+          ),
+        ],
       ),
     );
   }

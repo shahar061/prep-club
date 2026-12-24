@@ -737,12 +737,12 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String leaveKitchenConfirm(String kitchen) {
-    return 'לעזוב את $kitchen? אם אתם האחרונים בו, הוא יימחק.';
+    return 'לעזוב את $kitchen? אם אתם האחרונים בו, הוא יימחק עם כל המתכונים שבו.';
   }
 
   @override
   String switchKitchenConfirm(String kitchen) {
-    return 'הצטרפות למטבח אחר מוציאה אתכם מ$kitchen. אם אתם האחרונים בו, הוא יימחק.';
+    return 'הצטרפות למטבח אחר מוציאה אתכם מ$kitchen. אם אתם האחרונים בו, הוא יימחק עם כל המתכונים שבו.';
   }
 
   @override
@@ -760,4 +760,38 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get delete => 'מחיקה';
+
+  @override
+  String get newPoolTitle => 'המאגר שלכם ריק';
+
+  @override
+  String get newPoolBody => 'הוסיפו מתכון והוא יופיע בשני הטלפונים.';
+
+  @override
+  String addStarters(int count) {
+    return 'להתחיל עם $count קלאסיקות';
+  }
+
+  @override
+  String get loveRecipe => 'אהבנו את זה';
+
+  @override
+  String get unloveRecipe => 'ביטול האהבה';
+
+  @override
+  String get moreActions => 'עוד';
+
+  @override
+  String get markCooked => 'בישלנו את זה';
+
+  @override
+  String get removeFromPool => 'הסרה מהמאגר';
+
+  @override
+  String recipeRemoved(String name) {
+    return '$name הוסר מהמאגר';
+  }
+
+  @override
+  String get undo => 'ביטול';
 }

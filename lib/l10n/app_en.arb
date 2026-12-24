@@ -472,7 +472,7 @@
   "newCodeHint": "Makes a fresh code. The old one stops working.",
   "joinOtherKitchen": "Join a different kitchen",
   "leaveKitchen": "Leave this kitchen",
-  "leaveKitchenConfirm": "Leave {kitchen}? If you're the last one in it, it's deleted.",
+  "leaveKitchenConfirm": "Leave {kitchen}? If you're the last one in it, it's deleted with all its recipes.",
   "@leaveKitchenConfirm": {
     "placeholders": {
       "kitchen": {
@@ -480,7 +480,7 @@
       }
     }
   },
-  "switchKitchenConfirm": "Joining another kitchen takes you out of {kitchen}. If you're the last one in it, it's deleted.",
+  "switchKitchenConfirm": "Joining another kitchen takes you out of {kitchen}. If you're the last one in it, it's deleted with all its recipes.",
   "@switchKitchenConfirm": {
     "placeholders": {
       "kitchen": {
@@ -492,5 +492,29 @@
   "cancel": "Cancel",
   "save": "Save",
   "deleteAccountConfirm": "This deletes your account and signs you out. Your partner keeps the kitchen.",
-  "delete": "Delete"
+  "delete": "Delete",
+  "newPoolTitle": "Your pool is empty",
+  "newPoolBody": "Add a recipe and it shows up on both your phones.",
+  "addStarters": "Start with {count} classics",
+  "@addStarters": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "loveRecipe": "We love this one",
+  "unloveRecipe": "Take back the love",
+  "moreActions": "More",
+  "markCooked": "We cooked it",
+  "removeFromPool": "Remove from the pool",
+  "recipeRemoved": "{name} left the pool",
+  "@recipeRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "undo": "Undo"
 }

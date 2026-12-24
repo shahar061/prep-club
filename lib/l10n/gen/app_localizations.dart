@@ -1376,13 +1376,13 @@ abstract class AppLocalizations {
   /// No description provided for @leaveKitchenConfirm.
   ///
   /// In en, this message translates to:
-  /// **'Leave {kitchen}? If you\'re the last one in it, it\'s deleted.'**
+  /// **'Leave {kitchen}? If you\'re the last one in it, it\'s deleted with all its recipes.'**
   String leaveKitchenConfirm(String kitchen);
 
   /// No description provided for @switchKitchenConfirm.
   ///
   /// In en, this message translates to:
-  /// **'Joining another kitchen takes you out of {kitchen}. If you\'re the last one in it, it\'s deleted.'**
+  /// **'Joining another kitchen takes you out of {kitchen}. If you\'re the last one in it, it\'s deleted with all its recipes.'**
   String switchKitchenConfirm(String kitchen);
 
   /// No description provided for @leave.
@@ -1414,6 +1414,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete'**
   String get delete;
+
+  /// No description provided for @newPoolTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your pool is empty'**
+  String get newPoolTitle;
+
+  /// No description provided for @newPoolBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a recipe and it shows up on both your phones.'**
+  String get newPoolBody;
+
+  /// No description provided for @addStarters.
+  ///
+  /// In en, this message translates to:
+  /// **'Start with {count} classics'**
+  String addStarters(int count);
+
+  /// No description provided for @loveRecipe.
+  ///
+  /// In en, this message translates to:
+  /// **'We love this one'**
+  String get loveRecipe;
+
+  /// No description provided for @unloveRecipe.
+  ///
+  /// In en, this message translates to:
+  /// **'Take back the love'**
+  String get unloveRecipe;
+
+  /// No description provided for @moreActions.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get moreActions;
+
+  /// No description provided for @markCooked.
+  ///
+  /// In en, this message translates to:
+  /// **'We cooked it'**
+  String get markCooked;
+
+  /// No description provided for @removeFromPool.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from the pool'**
+  String get removeFromPool;
+
+  /// No description provided for @recipeRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} left the pool'**
+  String recipeRemoved(String name);
+
+  /// No description provided for @undo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get undo;
 }
 
 class _AppLocalizationsDelegate
