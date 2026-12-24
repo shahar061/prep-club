@@ -1,17 +1,13 @@
 # Builds the app as an installable Android APK and attaches it to a GitHub
 # pre-release, so it can be downloaded and installed straight from a phone.
 # Same setup as the Budapest trip app.
+# Runs only when started by hand (Actions > Android APK > Run workflow), to save
+# Actions minutes. Pick the branch to build:
 #   main            -> release "android-latest"
-#   a pull request  -> release "android-pr-<number>"
-#   manual run      -> release "android-<branch>"
+#   another branch  -> release "android-<branch>"
 name: Android APK
 
 on:
-  push:
-    branches: [main]
-    paths-ignore: ["**.md", "docs/**"]
-  pull_request:
-    paths-ignore: ["**.md", "docs/**"]
   workflow_dispatch:
 
 permissions:
@@ -23,8 +19,6 @@ concurrency:
 
 jobs:
   build:
-    # Fork PRs get no write token, so skip them.
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -49,12 +43,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          case "${{ github.event_name }}" in
-            push) TAG=android-latest ;;
-            pull_request) TAG=android-pr-${{ github.event.pull_request.number }} ;;
+          case "${{ github.ref_name }}" in
+            main) TAG=android-latest ;;
             *) TAG=android-$(echo "${{ github.ref_name }}" | tr '/' '-') ;;
           esac
-          SHA=${{ github.event.pull_request.head.sha || github.sha }}
+          SHA=${{ github.sha }}
           APK=prep-club-${TAG#android-}-${{ github.run_number }}.apk
           cp build/app/outputs/flutter-apk/app-release.apk "$APK"
           gh release delete "$TAG" --yes --cleanup-tag 2>/dev/null || true
