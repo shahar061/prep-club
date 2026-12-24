@@ -819,7 +819,7 @@ class AppLocalizationsHe extends AppLocalizations {
   String get importErrTooMany => 'הגעתם ל-30 ייבואים ביום. נסו שוב מחר.';
 
   @override
-  String get importErrTooLarge => 'הסרטון גדול מ-30MB. קצרו אותו ונסו שוב.';
+  String get importErrTooLarge => 'הסרטון גדול מ-45MB. קצרו אותו ונסו שוב.';
 
   @override
   String get importErrNotSetUp => 'הייבוא עדיין לא הופעל.';

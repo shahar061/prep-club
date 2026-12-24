@@ -828,7 +828,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get importErrTooLarge =>
-      'That video is over 30 MB. Trim it and try again.';
+      'That video is over 45 MB. Trim it and try again.';
 
   @override
   String get importErrNotSetUp => 'Importing isn\'t switched on yet.';
