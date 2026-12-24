@@ -26,10 +26,10 @@ class PlanScreen extends ConsumerWidget {
     final text = Theme.of(context).textTheme;
     final swipe = ref.watch(swipeProvider);
     ref.watch(recipesProvider);
-    final menuCount = ref.watch(menuProvider).length;
+    final menuCount = ref.watch(currentMenuProvider).length;
     final target = ref.watch(settingsProvider.select((s) => s.dishesPerWeek));
     final deck = ref.read(swipeProvider.notifier).deck();
-    final card = swipe.index < deck.length ? deck[swipe.index] : null;
+    final card = deck.firstOrNull;
     final matched = swipe.lastMatchId == null ? null : ref.watch(recipeByIdProvider(swipe.lastMatchId!));
 
     return Stack(
@@ -111,7 +111,7 @@ class PlanScreen extends ConsumerWidget {
   void _decide(WidgetRef ref, Recipe recipe, bool yes) {
     final notifier = ref.read(swipeProvider.notifier);
     if (!yes) {
-      notifier.no();
+      notifier.no(recipe);
       return;
     }
     final match = notifier.yes(recipe);

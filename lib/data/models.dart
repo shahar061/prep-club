@@ -67,8 +67,8 @@ class Recipe {
 
   bool get tried => timesCooked > 0;
 
-  Recipe copyWith({int? timesCooked, bool? loved, bool? isNew, List<Ingredient>? ingredients}) => Recipe(
-    id: id,
+  Recipe copyWith({String? id, int? timesCooked, bool? loved, bool? isNew, List<Ingredient>? ingredients}) => Recipe(
+    id: id ?? this.id,
     title: title,
     source: source,
     sourceUrl: sourceUrl,

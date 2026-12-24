@@ -743,12 +743,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String leaveKitchenConfirm(String kitchen) {
-    return 'Leave $kitchen? If you\'re the last one in it, it\'s deleted.';
+    return 'Leave $kitchen? If you\'re the last one in it, it\'s deleted with all its recipes.';
   }
 
   @override
   String switchKitchenConfirm(String kitchen) {
-    return 'Joining another kitchen takes you out of $kitchen. If you\'re the last one in it, it\'s deleted.';
+    return 'Joining another kitchen takes you out of $kitchen. If you\'re the last one in it, it\'s deleted with all its recipes.';
   }
 
   @override
@@ -766,4 +766,38 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get delete => 'Delete';
+
+  @override
+  String get newPoolTitle => 'Your pool is empty';
+
+  @override
+  String get newPoolBody => 'Add a recipe and it shows up on both your phones.';
+
+  @override
+  String addStarters(int count) {
+    return 'Start with $count classics';
+  }
+
+  @override
+  String get loveRecipe => 'We love this one';
+
+  @override
+  String get unloveRecipe => 'Take back the love';
+
+  @override
+  String get moreActions => 'More';
+
+  @override
+  String get markCooked => 'We cooked it';
+
+  @override
+  String get removeFromPool => 'Remove from the pool';
+
+  @override
+  String recipeRemoved(String name) {
+    return '$name left the pool';
+  }
+
+  @override
+  String get undo => 'Undo';
 }
