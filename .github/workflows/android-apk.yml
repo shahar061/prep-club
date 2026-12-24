@@ -56,14 +56,15 @@ jobs:
           printf 'storeFile=test-builds.jks\nstorePassword=%s\nkeyAlias=testbuilds\nkeyPassword=%s\n' \
             "$KEYSTORE_PASSWORD" "$KEYSTORE_PASSWORD" > android/key.properties
 
-      # Supabase and Google settings come from the repository's Actions
-      # variables (Settings > Secrets and variables > Actions > Variables).
-      # Without them the APK runs in demo mode, with nothing leaving the phone.
+      # The Supabase URL, its publishable key and the Google client ID are public
+      # by design: they ship in every APK, and row-level security protects the
+      # data. Actions variables (Settings > Secrets and variables > Actions >
+      # Variables) override them.
       - name: Build APK
         env:
-          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
-          SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
-          GOOGLE_WEB_CLIENT_ID: ${{ vars.GOOGLE_WEB_CLIENT_ID }}
+          SUPABASE_URL: ${{ vars.SUPABASE_URL || 'https://xvldxzbefmssctdxzioy.supabase.co' }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY || 'sb_publishable_O1TRwX7X1bscIV-AwZdjbQ_ypeCABst' }}
+          GOOGLE_WEB_CLIENT_ID: ${{ vars.GOOGLE_WEB_CLIENT_ID || '944817863689-23anpbeltpd078rpt7ou35o2ulnu3t8t.apps.googleusercontent.com' }}
         run: |
           flutter build apk --release --build-number=${{ github.run_number }} \
             --dart-define=SUPABASE_URL="$SUPABASE_URL" \
