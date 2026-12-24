@@ -66,3 +66,8 @@ GoogleService-Info.plist
 
 # Supabase CLI state from `supabase link`
 supabase/.temp/
+
+# Import worker (Python)
+__pycache__/
+.pytest_cache/
+.venv/

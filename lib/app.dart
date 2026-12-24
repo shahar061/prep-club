@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'core/l10n.dart';
 import 'core/router.dart';
 import 'core/theme/app_theme.dart';
+import 'data/share_inbox.dart';
 import 'features/settings/settings_controller.dart';
 
 class PrepClubApp extends ConsumerWidget {
@@ -15,6 +16,15 @@ class PrepClubApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final router = ref.watch(routerProvider);
     final chosen = ref.watch(settingsProvider.select((s) => s.locale));
+
+    // Something was shared to the app: import it.
+    ref.listen(readyShareProvider, (_, item) {
+      if (item == null) return;
+      ref.read(shareInboxProvider.notifier).clear();
+      // Still on the loading or setup screen: get into the app first.
+      if (Routes.gates.contains(router.state.matchedLocation)) router.go(Routes.pool);
+      router.push(Routes.import, extra: item);
+    });
 
     return MaterialApp.router(
       onGenerateTitle: (context) => context.l10n.appName,

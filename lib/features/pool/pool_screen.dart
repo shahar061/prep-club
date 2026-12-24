@@ -11,6 +11,7 @@ import '../../data/models.dart';
 import '../../data/plan_repository.dart';
 import '../../data/recipes_repository.dart';
 import '../../data/sample_data.dart';
+import '../import/import_controller.dart';
 import '../kitchen/kitchen_controller.dart';
 import '../settings/settings_controller.dart';
 
@@ -96,6 +97,7 @@ class PoolScreen extends ConsumerWidget {
                   ],
                 ),
                 const SizedBox(height: 14),
+                for (final job in ref.watch(importsProvider)) _ImportCard(job: job),
               ],
             ),
           ),
@@ -192,6 +194,63 @@ class _MenuCard extends ConsumerWidget {
             ],
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// An import that is running, waiting to be saved, or failed.
+class _ImportCard extends StatelessWidget {
+  const _ImportCard({required this.job});
+
+  final ImportJob job;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final text = Theme.of(context).textTheme;
+    final title = switch (job.stage) {
+      ImportStage.ready => job.draft!.title,
+      ImportStage.failed => l.importFailedTitle,
+      _ => l.importRunning,
+    };
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: ChunkyCard(
+        color: switch (job.stage) {
+          ImportStage.ready => AppColors.lime,
+          ImportStage.failed => AppColors.pink,
+          _ => AppColors.white,
+        },
+        radius: AppShape.radiusM,
+        shadow: 3,
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        onTap: () => context.push(Routes.importJob(job.id)),
+        semanticLabel: job.stage == ImportStage.ready ? '$title, ${l.importReady}' : title,
+        child: Row(
+          children: [
+            SizedBox(
+              width: 24,
+              height: 24,
+              child: switch (job.stage) {
+                ImportStage.ready => const Icon(Icons.auto_awesome_rounded, color: AppColors.ink),
+                ImportStage.failed => const Icon(Icons.error_outline_rounded, color: AppColors.ink),
+                _ => const CircularProgressIndicator(strokeWidth: 3, color: AppColors.tomato),
+              },
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: text.titleSmall),
+                  if (job.stage == ImportStage.ready) Text(l.importReady, style: text.bodySmall?.copyWith(color: AppColors.ink)),
+                ],
+              ),
+            ),
+            const Icon(Icons.arrow_forward_rounded, size: 18, color: AppColors.ink),
+          ],
+        ),
       ),
     );
   }

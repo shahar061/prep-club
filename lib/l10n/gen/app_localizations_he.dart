@@ -183,13 +183,10 @@ class AppLocalizationsHe extends AppLocalizations {
   String get importCooking => 'מבשלים לכם את המתכון…';
 
   @override
-  String get importStepFetch => 'הורדנו את הסרטון והכיתוב';
+  String get importStepFetch => 'מורידים את הסרטון והכיתוב';
 
   @override
-  String get importStepWatch => 'צפינו והקשבנו';
-
-  @override
-  String get importStepWrite => 'כותבים מצרכים ושלבים';
+  String get importStepWatch => 'צופים, מקשיבים וכותבים';
 
   @override
   String get importDraft => 'טיוטה';
@@ -201,7 +198,7 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String importGuessNote(String name) {
-    return 'הכמות של $name לא נאמרה. ניחשנו: אפשר לתקן במתכון.';
+    return 'הכמות של $name לא נאמרה, אז זה הניחוש שלנו.';
   }
 
   @override
@@ -213,14 +210,14 @@ class AppLocalizationsHe extends AppLocalizations {
   }
 
   @override
-  String get importCloseHint => 'אפשר לסגור את האפליקציה. נודיע לכם כשזה מוכן.';
+  String get importCloseHint => 'אפשר לסגור. המתכון יחכה לכם במסך המאגר.';
 
   @override
   String get importNotSupported => 'הקישור הזה לא מאינסטגרם או מטיקטוק.';
 
   @override
   String get importTip =>
-      'בקרוב: לוחצים \"שיתוף\" על רילס ובוחרים ב-Prep Club.';
+      'הכי מהר: לוחצים \"שיתוף\" על רילס או טיקטוק ובוחרים ב-Prep Club.';
 
   @override
   String get importSaved => 'נשמר במאגר!';
@@ -794,4 +791,39 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get undo => 'ביטול';
+
+  @override
+  String get importPickVideo => 'סרטון מהטלפון שלי';
+
+  @override
+  String get importRunning => 'מבשלים לכם מתכון…';
+
+  @override
+  String get importReady => 'מוכן לשמירה';
+
+  @override
+  String get importFailedTitle => 'הפעם זה לא הצליח';
+
+  @override
+  String get importErrUnavailable =>
+      'לא הצלחנו לפתוח את הפוסט. אולי הוא פרטי, או שהאתר חסם אותנו. שמרו את הסרטון בטלפון והוסיפו אותו משם.';
+
+  @override
+  String get importErrNotRecipe => 'לא מצאנו בו מתכון.';
+
+  @override
+  String get importErrNoCredit =>
+      'נגמר הקרדיט ל-AI. טענו את OpenRouter כדי להמשיך לייבא.';
+
+  @override
+  String get importErrTooMany => 'הגעתם ל-30 ייבואים ביום. נסו שוב מחר.';
+
+  @override
+  String get importErrTooLarge => 'הסרטון גדול מ-30MB. קצרו אותו ונסו שוב.';
+
+  @override
+  String get importErrNotSetUp => 'הייבוא עדיין לא הופעל.';
+
+  @override
+  String get importDismiss => 'לא לשמור';
 }

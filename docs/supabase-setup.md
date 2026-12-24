@@ -44,4 +44,4 @@ Sign in with Apple comes with the iOS release.
 
 ## Testing the database locally
 
-`scripts/test_db.sh` applies the migrations to a throwaway Postgres database (with a stub of Supabase's `auth` schema) and checks the row-level security, kitchen functions and recipe pool. CI runs it on every pull request.
+`scripts/test_db.sh` applies the migrations to a throwaway Postgres database (with a stub of Supabase's `auth` schema) and checks the row-level security, kitchen functions, recipe pool and imports. CI runs it on every pull request.

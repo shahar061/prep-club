@@ -1,0 +1,7 @@
+# yt-dlp is not pinned on purpose: Instagram and TikTok change often, and every
+# deploy should pick up its latest fixes. curl-cffi lets it look like a browser,
+# which Instagram requires for posts seen without signing in.
+yt-dlp[default,curl-cffi]
+flask>=3.1,<4
+gunicorn>=23
+requests>=2.32,<3

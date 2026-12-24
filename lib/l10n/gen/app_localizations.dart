@@ -368,20 +368,14 @@ abstract class AppLocalizations {
   /// No description provided for @importStepFetch.
   ///
   /// In en, this message translates to:
-  /// **'Grabbed the video and caption'**
+  /// **'Getting the video and caption'**
   String get importStepFetch;
 
   /// No description provided for @importStepWatch.
   ///
   /// In en, this message translates to:
-  /// **'Watched and listened'**
+  /// **'Watching, listening and writing it down'**
   String get importStepWatch;
-
-  /// No description provided for @importStepWrite.
-  ///
-  /// In en, this message translates to:
-  /// **'Writing ingredients and steps'**
-  String get importStepWrite;
 
   /// No description provided for @importDraft.
   ///
@@ -398,7 +392,7 @@ abstract class AppLocalizations {
   /// No description provided for @importGuessNote.
   ///
   /// In en, this message translates to:
-  /// **'The amount of {name} wasn\'t said. We guessed: you can fix it on the recipe.'**
+  /// **'The amount of {name} wasn\'t said, so this is our guess.'**
   String importGuessNote(String name);
 
   /// No description provided for @importSave.
@@ -416,7 +410,7 @@ abstract class AppLocalizations {
   /// No description provided for @importCloseHint.
   ///
   /// In en, this message translates to:
-  /// **'You can close the app. We\'ll ping you when it\'s ready.'**
+  /// **'You can close this. The recipe will be waiting on the pool screen.'**
   String get importCloseHint;
 
   /// No description provided for @importNotSupported.
@@ -428,7 +422,7 @@ abstract class AppLocalizations {
   /// No description provided for @importTip.
   ///
   /// In en, this message translates to:
-  /// **'Soon: tap Share on any reel and pick Prep Club.'**
+  /// **'Quicker: tap Share on a reel or TikTok and pick Prep Club.'**
   String get importTip;
 
   /// No description provided for @importSaved.
@@ -1474,6 +1468,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Undo'**
   String get undo;
+
+  /// No description provided for @importPickVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a video from my phone'**
+  String get importPickVideo;
+
+  /// No description provided for @importRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Cooking up a recipe…'**
+  String get importRunning;
+
+  /// No description provided for @importReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to save'**
+  String get importReady;
+
+  /// No description provided for @importFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'That one didn\'t work'**
+  String get importFailedTitle;
+
+  /// No description provided for @importErrUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t open this post. It may be private, or the site turned us away. Save the video to your phone and add it from there.'**
+  String get importErrUnavailable;
+
+  /// No description provided for @importErrNotRecipe.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t find a recipe in it.'**
+  String get importErrNotRecipe;
+
+  /// No description provided for @importErrNoCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'The AI credit has run out. Top up OpenRouter to keep importing.'**
+  String get importErrNoCredit;
+
+  /// No description provided for @importErrTooMany.
+  ///
+  /// In en, this message translates to:
+  /// **'That\'s 30 imports in a day. Try again tomorrow.'**
+  String get importErrTooMany;
+
+  /// No description provided for @importErrTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'That video is over 30 MB. Trim it and try again.'**
+  String get importErrTooLarge;
+
+  /// No description provided for @importErrNotSetUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Importing isn\'t switched on yet.'**
+  String get importErrNotSetUp;
+
+  /// No description provided for @importDismiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t save it'**
+  String get importDismiss;
 }
 
 class _AppLocalizationsDelegate
