@@ -22,7 +22,7 @@ No credit card is needed, except for buying OpenRouter credit.
    | `OPENROUTER_API_KEY` | A key from [OpenRouter](https://openrouter.ai/settings/keys), with a monthly credit limit |
    | `APIFY_TOKEN` | An API token from [Apify](https://console.apify.com/settings/integrations) |
 
-3. Save the project's address (`https://….vercel.app`) as the Actions variable `IMPORT_API_URL` in this repository (**Settings → Secrets and variables → Actions → Variables**), and in `env.json` for local runs. Builds made after that can import.
+3. The Android build uses `https://prep-club-six.vercel.app`. For another address, set the Actions variable `IMPORT_API_URL` in this repository (**Settings → Secrets and variables → Actions → Variables**). For local runs, put the address in `env.json`.
 
 Vercel deploys again on every push to `main`. Optional variables: `OPENROUTER_MODEL` (it has to accept video and structured outputs), and `SUPABASE_URL` with `SUPABASE_PUBLISHABLE_KEY` for another Supabase project.
 

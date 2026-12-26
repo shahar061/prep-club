@@ -58,15 +58,15 @@ jobs:
 
       # The Supabase URL, its publishable key and the Google client ID are public
       # by design: they ship in every APK, and row-level security protects the
-      # data. Actions variables (Settings > Secrets and variables > Actions >
+      # data. The import server (import-api) checks who is signed in on every
+      # request, so its address is public too. Actions variables (Settings > Secrets and variables > Actions >
       # Variables) override them.
       - name: Build APK
         env:
           SUPABASE_URL: ${{ vars.SUPABASE_URL || 'https://xvldxzbefmssctdxzioy.supabase.co' }}
           SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY || 'sb_publishable_O1TRwX7X1bscIV-AwZdjbQ_ypeCABst' }}
           GOOGLE_WEB_CLIENT_ID: ${{ vars.GOOGLE_WEB_CLIENT_ID || '944817863689-23anpbeltpd078rpt7ou35o2ulnu3t8t.apps.googleusercontent.com' }}
-          # Set after deploying import-api (see its README).
-          IMPORT_API_URL: ${{ vars.IMPORT_API_URL }}
+          IMPORT_API_URL: ${{ vars.IMPORT_API_URL || 'https://prep-club-six.vercel.app' }}
         run: |
           flutter build apk --release --build-number=${{ github.run_number }} \
             --dart-define=SUPABASE_URL="$SUPABASE_URL" \
